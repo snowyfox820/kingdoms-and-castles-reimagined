@@ -8,7 +8,7 @@
       ],
       "entrance": [
         0,
-        -1.5
+        1.5
       ],
       "bounds": {
         "min": [
@@ -22,8 +22,8 @@
           2.7799999713897705
         ]
       },
-      "triangles": 3488,
-      "vertices": 6972,
+      "triangles": 3708,
+      "vertices": 8004,
       "materials": 1,
       "parts": [
         "keep__detail",
@@ -33,8 +33,8 @@
         "keep__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 331116
+      "forward": "+Z in runtime",
+      "bytes": 346516
     },
     "hovel": {
       "footprint": [
@@ -43,7 +43,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -53,12 +53,12 @@
         ],
         "max": [
           0.4429999887943268,
-          0.4300000071525574,
+          0.45100000500679016,
           0.6596506237983704
         ]
       },
-      "triangles": 1304,
-      "vertices": 2568,
+      "triangles": 1228,
+      "vertices": 2760,
       "materials": 1,
       "parts": [
         "hovel__detail",
@@ -67,8 +67,8 @@
         "hovel__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 176296
+      "forward": "+Z in runtime",
+      "bytes": 170976
     },
     "house": {
       "footprint": [
@@ -77,7 +77,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -91,8 +91,8 @@
           0.9996505975723267
         ]
       },
-      "triangles": 2892,
-      "vertices": 5720,
+      "triangles": 2708,
+      "vertices": 6104,
       "materials": 1,
       "parts": [
         "house__detail",
@@ -101,8 +101,8 @@
         "house__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 286664
+      "forward": "+Z in runtime",
+      "bytes": 273780
     },
     "manor": {
       "footprint": [
@@ -111,12 +111,12 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
           -1.399999976158142,
-          -1.0950000286102295,
+          -1.1160000562667847,
           0.0
         ],
         "max": [
@@ -125,8 +125,8 @@
           1.419650673866272
         ]
       },
-      "triangles": 3920,
-      "vertices": 7828,
+      "triangles": 3496,
+      "vertices": 8212,
       "materials": 1,
       "parts": [
         "manor__detail",
@@ -135,8 +135,8 @@
         "manor__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 360284
+      "forward": "+Z in runtime",
+      "bytes": 330604
     },
     "road": {
       "footprint": [
@@ -145,7 +145,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -167,7 +167,7 @@
         "road__foundation"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 86304
     },
     "well": {
@@ -177,7 +177,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -191,7 +191,7 @@
           0.8696506023406982
         ]
       },
-      "triangles": 544,
+      "triangles": 492,
       "vertices": 1050,
       "materials": 1,
       "parts": [
@@ -201,8 +201,8 @@
         "well__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 123132
+      "forward": "+Z in runtime",
+      "bytes": 119488
     },
     "square": {
       "footprint": [
@@ -211,7 +211,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -234,7 +234,7 @@
         "square__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 103272
     },
     "church": {
@@ -244,7 +244,7 @@
       ],
       "entrance": [
         0,
-        -1.5
+        1.5
       ],
       "bounds": {
         "min": [
@@ -258,7 +258,7 @@
           2.1700000762939453
         ]
       },
-      "triangles": 2048,
+      "triangles": 1752,
       "vertices": 4082,
       "materials": 1,
       "parts": [
@@ -268,8 +268,8 @@
         "church__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 229196
+      "forward": "+Z in runtime",
+      "bytes": 208476
     },
     "farm": {
       "footprint": [
@@ -278,7 +278,7 @@
       ],
       "entrance": [
         0,
-        -1.5
+        1.5
       ],
       "bounds": {
         "min": [
@@ -292,7 +292,7 @@
           0.3986506462097168
         ]
       },
-      "triangles": 2216,
+      "triangles": 2212,
       "vertices": 4428,
       "materials": 1,
       "parts": [
@@ -302,8 +302,8 @@
         "farm__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 241244
+      "forward": "+Z in runtime",
+      "bytes": 240964
     },
     "orchard": {
       "footprint": [
@@ -312,7 +312,7 @@
       ],
       "entrance": [
         0,
-        -1.5
+        1.5
       ],
       "bounds": {
         "min": [
@@ -335,7 +335,7 @@
         "orchard__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 228592
     },
     "granary": {
@@ -345,7 +345,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -359,7 +359,7 @@
           1.3396506309509277
         ]
       },
-      "triangles": 1592,
+      "triangles": 1412,
       "vertices": 3162,
       "materials": 1,
       "parts": [
@@ -370,8 +370,8 @@
         "granary__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 197856
+      "forward": "+Z in runtime",
+      "bytes": 185256
     },
     "windmill": {
       "footprint": [
@@ -380,7 +380,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -394,7 +394,7 @@
           1.5399999618530273
         ]
       },
-      "triangles": 704,
+      "triangles": 700,
       "vertices": 1384,
       "materials": 1,
       "parts": [
@@ -405,8 +405,8 @@
         "windmill__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 135588
+      "forward": "+Z in runtime",
+      "bytes": 135308
     },
     "bakery": {
       "footprint": [
@@ -415,7 +415,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -429,7 +429,7 @@
           0.9185000061988831
         ]
       },
-      "triangles": 1912,
+      "triangles": 1704,
       "vertices": 3752,
       "materials": 1,
       "parts": [
@@ -440,8 +440,8 @@
         "bakery__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 218632
+      "forward": "+Z in runtime",
+      "bytes": 204068
     },
     "market": {
       "footprint": [
@@ -450,7 +450,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -474,7 +474,7 @@
         "market__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 121216
     },
     "fishing": {
@@ -484,7 +484,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -498,7 +498,7 @@
           0.6996505856513977
         ]
       },
-      "triangles": 1492,
+      "triangles": 1320,
       "vertices": 2934,
       "materials": 1,
       "parts": [
@@ -509,8 +509,8 @@
         "fishing__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 189956
+      "forward": "+Z in runtime",
+      "bytes": 177916
     },
     "forester": {
       "footprint": [
@@ -519,7 +519,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -533,7 +533,7 @@
           0.778450608253479
         ]
       },
-      "triangles": 724,
+      "triangles": 720,
       "vertices": 1338,
       "materials": 1,
       "parts": [
@@ -544,8 +544,8 @@
         "forester__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 134284
+      "forward": "+Z in runtime",
+      "bytes": 134004
     },
     "quarry": {
       "footprint": [
@@ -554,7 +554,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -578,7 +578,7 @@
         "quarry__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 97364
     },
     "ironmine": {
@@ -588,7 +588,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -612,7 +612,7 @@
         "ironmine__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 115336
     },
     "charcoal": {
@@ -622,7 +622,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -636,7 +636,7 @@
           0.5600000023841858
         ]
       },
-      "triangles": 736,
+      "triangles": 732,
       "vertices": 1388,
       "materials": 1,
       "parts": [
@@ -647,8 +647,8 @@
         "charcoal__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 135972
+      "forward": "+Z in runtime",
+      "bytes": 135692
     },
     "blacksmith": {
       "footprint": [
@@ -657,7 +657,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -671,7 +671,7 @@
           1.1396507024765015
         ]
       },
-      "triangles": 636,
+      "triangles": 600,
       "vertices": 1266,
       "materials": 1,
       "parts": [
@@ -682,8 +682,8 @@
         "blacksmith__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 131432
+      "forward": "+Z in runtime",
+      "bytes": 128912
     },
     "stockpile": {
       "footprint": [
@@ -692,7 +692,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -718,7 +718,7 @@
         "stockpile__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 120204
     },
     "wall": {
@@ -728,7 +728,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -751,7 +751,7 @@
         "wall__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 102808
     },
     "tower": {
@@ -761,7 +761,7 @@
       ],
       "entrance": [
         0,
-        -1.0
+        1.0
       ],
       "bounds": {
         "min": [
@@ -775,8 +775,8 @@
           1.9299999475479126
         ]
       },
-      "triangles": 436,
-      "vertices": 870,
+      "triangles": 544,
+      "vertices": 1086,
       "materials": 1,
       "parts": [
         "tower__detail",
@@ -785,8 +785,8 @@
         "tower__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 116708
+      "forward": "+Z in runtime",
+      "bytes": 124268
     },
     "gate": {
       "footprint": [
@@ -795,7 +795,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -809,7 +809,7 @@
           1.0049999952316284
         ]
       },
-      "triangles": 348,
+      "triangles": 316,
       "vertices": 696,
       "materials": 1,
       "parts": [
@@ -819,8 +819,8 @@
         "gate__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 110616
+      "forward": "+Z in runtime",
+      "bytes": 108376
     },
     "wall_0": {
       "footprint": [
@@ -829,7 +829,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -852,7 +852,7 @@
         "wall_0__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 102824
     },
     "wall_1": {
@@ -862,7 +862,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -885,7 +885,7 @@
         "wall_1__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 100304
     },
     "wall_2": {
@@ -895,7 +895,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -918,7 +918,7 @@
         "wall_2__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 100304
     },
     "wall_3": {
@@ -928,7 +928,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -951,7 +951,7 @@
         "wall_3__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 97780
     },
     "wall_4": {
@@ -961,7 +961,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -984,7 +984,7 @@
         "wall_4__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 98620
     },
     "wall_5": {
@@ -994,7 +994,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1017,7 +1017,7 @@
         "wall_5__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 96100
     },
     "wall_6": {
@@ -1027,7 +1027,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1050,7 +1050,7 @@
         "wall_6__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 96100
     },
     "wall_7": {
@@ -1060,7 +1060,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1083,7 +1083,7 @@
         "wall_7__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 93580
     },
     "wall_8": {
@@ -1093,7 +1093,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1116,7 +1116,7 @@
         "wall_8__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 98620
     },
     "wall_9": {
@@ -1126,7 +1126,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1149,7 +1149,7 @@
         "wall_9__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 96100
     },
     "wall_10": {
@@ -1159,7 +1159,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1182,7 +1182,7 @@
         "wall_10__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 96108
     },
     "wall_11": {
@@ -1192,7 +1192,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1215,7 +1215,7 @@
         "wall_11__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 93588
     },
     "wall_12": {
@@ -1225,7 +1225,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1248,7 +1248,7 @@
         "wall_12__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 94428
     },
     "wall_13": {
@@ -1258,7 +1258,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1281,7 +1281,7 @@
         "wall_13__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 91904
     },
     "wall_14": {
@@ -1291,7 +1291,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1314,7 +1314,7 @@
         "wall_14__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 91904
     },
     "wall_15": {
@@ -1324,7 +1324,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1347,7 +1347,7 @@
         "wall_15__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 89376
     },
     "broadleaf_0": {
@@ -1357,7 +1357,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1378,7 +1378,7 @@
         "broadleaf_0__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 98852
     },
     "conifer_0": {
@@ -1388,7 +1388,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1409,7 +1409,7 @@
         "conifer_0__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 99124
     },
     "broadleaf_1": {
@@ -1419,7 +1419,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1440,7 +1440,7 @@
         "broadleaf_1__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 98852
     },
     "conifer_1": {
@@ -1450,7 +1450,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1471,7 +1471,7 @@
         "conifer_1__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 99124
     },
     "broadleaf_2": {
@@ -1481,7 +1481,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1502,7 +1502,7 @@
         "broadleaf_2__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 98852
     },
     "conifer_2": {
@@ -1512,7 +1512,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1533,7 +1533,7 @@
         "conifer_2__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 99128
     },
     "sapling": {
@@ -1543,7 +1543,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1564,7 +1564,7 @@
         "sapling__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 88344
     },
     "stump": {
@@ -1574,7 +1574,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1595,7 +1595,7 @@
         "stump__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 85312
     },
     "bush": {
@@ -1605,7 +1605,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1626,7 +1626,7 @@
         "bush__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 87288
     },
     "stone_deposit": {
@@ -1636,7 +1636,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1657,7 +1657,7 @@
         "stone_deposit__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 94216
     },
     "iron_deposit": {
@@ -1667,7 +1667,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1688,7 +1688,7 @@
         "iron_deposit__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 95056
     },
     "prototype_cottage_1": {
@@ -1698,7 +1698,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1712,8 +1712,8 @@
           0.9996505975723267
         ]
       },
-      "triangles": 2108,
-      "vertices": 4148,
+      "triangles": 1976,
+      "vertices": 4340,
       "materials": 1,
       "parts": [
         "prototype_cottage_1__detail",
@@ -1722,8 +1722,8 @@
         "prototype_cottage_1__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 231780
+      "forward": "+Z in runtime",
+      "bytes": 222536
     },
     "prototype_cottage_2": {
       "footprint": [
@@ -1732,7 +1732,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1746,8 +1746,8 @@
           0.9996505975723267
         ]
       },
-      "triangles": 2892,
-      "vertices": 5720,
+      "triangles": 2708,
+      "vertices": 6104,
       "materials": 1,
       "parts": [
         "prototype_cottage_2__detail",
@@ -1756,8 +1756,8 @@
         "prototype_cottage_2__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 286788
+      "forward": "+Z in runtime",
+      "bytes": 273908
     },
     "prototype_cottage_3": {
       "footprint": [
@@ -1766,7 +1766,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1780,8 +1780,8 @@
           0.9996505975723267
         ]
       },
-      "triangles": 2892,
-      "vertices": 5720,
+      "triangles": 2708,
+      "vertices": 6104,
       "materials": 1,
       "parts": [
         "prototype_cottage_3__detail",
@@ -1790,8 +1790,8 @@
         "prototype_cottage_3__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 286788
+      "forward": "+Z in runtime",
+      "bytes": 273908
     },
     "prototype_keep_1": {
       "footprint": [
@@ -1800,7 +1800,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1814,8 +1814,8 @@
           2.7799999713897705
         ]
       },
-      "triangles": 2972,
-      "vertices": 5940,
+      "triangles": 3016,
+      "vertices": 6612,
       "materials": 1,
       "parts": [
         "prototype_keep_1__detail",
@@ -1825,8 +1825,8 @@
         "prototype_keep_1__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 295108
+      "forward": "+Z in runtime",
+      "bytes": 298192
     },
     "prototype_keep_2": {
       "footprint": [
@@ -1835,7 +1835,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1849,8 +1849,8 @@
           2.7799999713897705
         ]
       },
-      "triangles": 3488,
-      "vertices": 6972,
+      "triangles": 3708,
+      "vertices": 8004,
       "materials": 1,
       "parts": [
         "prototype_keep_2__detail",
@@ -1860,8 +1860,8 @@
         "prototype_keep_2__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
-      "bytes": 331248
+      "forward": "+Z in runtime",
+      "bytes": 346648
     },
     "citizen": {
       "footprint": [
@@ -1870,7 +1870,7 @@
       ],
       "entrance": [
         0,
-        -0.5
+        0.5
       ],
       "bounds": {
         "min": [
@@ -1891,7 +1891,7 @@
         "citizen__structure"
       ],
       "origin": "ground",
-      "forward": "-Z in runtime",
+      "forward": "+Z in runtime",
       "bytes": 89828
     }
   },
@@ -1903,5 +1903,5 @@
     512,
     512
   ],
-  "generator_sha256": "2c072e79ae288780e0df40d603a76dba4be0ad646f96cd6b729812a8f7f477c6"
+  "generator_sha256": "ac2a7dcf3d57089895b258d8ead2aa1e6b6fc03d4b206e41eb0bd979c6683efc"
 }
