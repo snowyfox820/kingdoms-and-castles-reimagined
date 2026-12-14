@@ -31,3 +31,12 @@ This is a visual sandbox. Citizens, construction labour, replenishable resources
 - Full-chain production, storage/reassignment and road/gate regressions (18 total).
 - Browser event-panel test corrected; failures now capture screenshots and page text.
 - Reproducible exact-runtime-geometry export into an editable Blender scene, GLB and actual CPU-rendered catalogue, built on CI to avoid the local Metal startup failure.
+
+## 0.2.0 — integrated playable alpha
+
+- Long browser playtest reached Year 13 and exposed keep food starvation when non-food storage filled.
+- Fixed protected keep pantry and separate treasury; actual captured save now passes 2.5 further years with no additional deaths and no hungry citizens.
+- 19 passing regressions, with actual browser save fixture.
+- Citizens/cargo now use four pooled instanced mesh batches; shared water geometry avoids rebuild allocation.
+- Editable original architecture .blend, GLB and actual Blender CPU catalogue render included.
+- Release documentation distinguishes observed tests, partial visuals, storage limits and deferred combat/disasters.

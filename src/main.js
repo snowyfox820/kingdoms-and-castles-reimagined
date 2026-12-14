@@ -1,5 +1,5 @@
-import {View} from './render.js?v=020b';
-import {createWorld,place,validate,demolish,step,encode,decode,TYPES,RESOURCES,summary,calendar,warnings,buildingAt,upgrade} from './world.js?v=020b';
+import {View} from './render.js?v=020c';
+import {createWorld,place,validate,demolish,step,encode,decode,TYPES,RESOURCES,summary,calendar,warnings,buildingAt,upgrade} from './world.js?v=020c';
 const $=id=>document.getElementById(id),inspect=new URLSearchParams(location.search).get('inspect');
 let world=createWorld(),tool=null,rotation=0,hover=null,speed=1,selected=null,category='Town',last=performance.now(),acc=0,refreshAt=0,terrainAt=0,benchmark=null;
 const ICONS={hovel:'⌂',house:'⌂',manor:'♜',keep:'♜',road:'⌁',well:'◉',square:'◇',church:'†',farm:'≋',orchard:'♧',granary:'▤',windmill:'✣',bakery:'♨',market:'⚖',fishing:'≈',forester:'♣',quarry:'◆',ironmine:'⛏',charcoal:'●',blacksmith:'⚒',stockpile:'▰',wall:'▥',tower:'♜',gate:'Π'};
@@ -35,7 +35,7 @@ view.onClick=p=>{if(!p||inspect)return;if(!tool){const b=buildingAt(world,p.x,p.
 $('grid').onclick=()=>select(null);$('help').onclick=()=>$('help-dialog').showModal();
 function setSpeed(n){speed=n;document.querySelectorAll('[data-speed]').forEach(b=>b.classList.toggle('selected',+b.dataset.speed===n));}
 document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>setSpeed(+b.dataset.speed));
-$('save').onclick=()=>{try{localStorage.setItem('kingdoms-reimagined-v020',encode(world));notice('Kingdom saved in this browser.');}catch{notice('Storage unavailable. Use Export save.');}};
+$('save').onclick=()=>{try{localStorage.setItem('kingdoms-reimagined-v020',encode(world));notice('Kingdom saved in this browser.');}catch{notice('Browser storage full or blocked. Export a save; other games share this storage.');}};
 function restore(text){world=decode(text);selected=null;tool=null;acc=0;$('seed').value=world.seed;view.world(world);stats();notice('Kingdom restored.');}
 $('load').onclick=()=>{try{const text=localStorage.getItem('kingdoms-reimagined-v020')||localStorage.getItem('kingdoms-reimagined-v010');if(!text)throw Error('No saved kingdom here');restore(text);}catch(e){notice(e.message);}};
 $('export').onclick=()=>download(`kingdom-year-${calendar(world).year}.json`,encode(world));$('import').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>5000000)throw Error('Save exceeds 5 MB limit');restore(await f.text());}catch(e){notice(e.message);}};

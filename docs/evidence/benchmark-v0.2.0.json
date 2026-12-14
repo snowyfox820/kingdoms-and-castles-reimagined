@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "frames": 600,
+  "fps": 120,
+  "p95FrameMs": 9.3,
+  "drawCalls": 137,
+  "triangles": 44294,
+  "viewport": [
+    1512,
+    771
+  ],
+  "pixelRatio": 1.5,
+  "population": 15,
+  "buildings": 13,
+  "speed": 10
+}

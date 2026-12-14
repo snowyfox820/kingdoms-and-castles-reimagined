@@ -1,34 +1,44 @@
-# Kingdoms Reimagined — v0.1.0
+# Kingdoms Reimagined — v0.2.0 playable alpha
 
-An independent medieval city-builder foundation with original source and procedural architectural assets. Inspired by Kingdoms and Castles; unaffiliated with Lion Shield. No extracted proprietary content.
+An independent browser medieval city-builder with original source and architecture. Inspired by Kingdoms and Castles; unaffiliated with Lion Shield. No proprietary assets.
 
-## Run
+[Play](https://snowyfox820.github.io/kingdoms-and-castles-reimagined/) · [Asset studio](https://snowyfox820.github.io/kingdoms-and-castles-reimagined/?inspect=house) · [Economy rules](docs/ECONOMY.md) · [Validation](docs/VALIDATION-v020.md) · [Roadmap](docs/ROADMAP.md)
 
-Serve this directory over HTTP, for example `python3 -m http.server 8080`, then open http://localhost:8080. No build step or package installation for gameplay. CI tests use Node.js and Playwright. WebGL2 and an internet connection for the pinned Three.js module from jsDelivr are currently required. CDN dependency should be vendored before an offline release.
+## Start a settlement
 
-- Game: `index.html`
-- Asset studio: `?inspect=house` (model selector includes every implemented structure)
-- Regression tests: `tests/`
-- Benchmark: click Benchmark; keep the tab visible for five seconds. JSON records viewport, FPS, p95 frame time, draw calls and triangles.
+Eight adult settlers begin with finite supplies in the keep. Build a hovel, two farms, forester, quarry, granary and stockpile on clear land near the keep. Workers physically deliver materials and construct buildings. Add housing as supplies grow; prepare food for winter. Click buildings for inventories, worker controls and housing upgrades. Click citizens for age, health, hunger, happiness and task details. Foresters need nearby trees, mines/quarries nearby deposits, fishing huts coastal access.
 
-## Controls
+There are 24 catalogue entries including keep and road. These implement early settlement roles, production/storage, town happiness services and structural fortification. Defence has no combat. Hovel, cottage and manor provide 4, 8 and 16 beds. See `src/catalog.js` for every cost, footprint, workforce, capacity and production recipe.
 
-Left drag or one-finger drag: orbit. Right drag or Shift-drag: pan. Wheel/pinch: zoom. WASD/arrows: move. Q/E: rotate view. R: rotate placement. Escape: clear tool. Home: centre. Click clear land to build. Saves are browser-local, not cloud saves.
+## Controls and saves
 
-## Scope
+Left drag / one finger: orbit. Right or Shift-drag: pan. Wheel/pinch: zoom. WASD/arrows: move. Q/E: turn. R: rotate placement. Home: centre. Escape: inspect/cancel. Space: pause. Speed controls: pause, 1×, 3×, 10×. Hidden tabs suspend simulation; there is no offline progress.
 
-Working: terrain, forests/water, camera, instant grid construction, finite material budget, demolition, detailed house, keep, roads, walls/tower visuals, inspection, save/load. These are foundation behaviours rather than a full economy. No villagers or population statistics are fabricated. See [roadmap and parity checklist](docs/ROADMAP.md), [research](docs/RESEARCH.md), and [validation](docs/VALIDATION.md).
+Save/load use browser-local storage. Export saves for a portable backup; import validates occupancy and inventories. v0.1.0 saves migrate existing structures and remaining timber/stone into the new economy. Generating a new island replaces the unsaved world. Autosave and comprehensive schema migrations are future work.
+
+## Run and test
+
+Serve this directory with `python3 -m http.server 8080` and open localhost:8080. Gameplay requires WebGL2 and a network connection for pinned Three.js 0.170.0. No gameplay build step. `npm install`, `npm test`, and `npm run test:browser` run the deterministic simulation and actual Chromium UI tests. The browser tests require an HTTP server and Playwright Chromium. `/tests/` also runs the simulation checks in a browser.
+
+Benchmark records actual frame intervals, p95, draw calls, triangles, viewport, population, buildings and speed. Keep the tab visible; hiding it cancels the measurement. Capture PNG exports the actual rendered world.
 
 ## Architecture
 
-- `src/world.js`: serialisable deterministic state, seeded RNG, placement and fixed ticks. No rendering imports.
-- `src/assets.js`: original model factories and shared materials.
-- `src/render.js`: orthographic camera, instanced terrain/buildings, lighting and input.
-- `src/main.js`: UI bindings, fixed-step accumulator, persistence and telemetry.
-- `tests/regression.js`: pure logic tests, browser runner.
+- `src/catalog.js`: costs, capacities, recipes and building roles.
+- `src/world.js`: pure deterministic 10 Hz simulation, command validation, households, task dispatch, resource ledger, local inventories, construction and persistence.
+- `src/path.js`: four-neighbour road-weighted routes cached by world occupancy revision.
+- `src/assets.js`: original shared-geometry architecture factories.
+- `src/render.js`: orthographic input, instanced terrain/architecture, pooled citizen/cargo rendering and lighting.
+- `src/main.js`: UI, fixed-step accumulator, saves, screenshots and benchmark.
 
-The simulation clock advances at 10 Hz; it currently tracks time only. Simulation randomness will use stored PRNG state, separate from visual animation. Future command logs and state hashes belong here, not in rendering. Road connectivity, worker tasks and pathfinding must be added before claiming population simulation.
+Worker tasks are demand-based and shared between construction, transport and production; this is an early labour system, not a comprehensive permanent-profession AI. Local stock, construction deliveries and carried goods obey a tested conservation ledger.
 
-## Deploy
+## Blender assets
 
-The workflow deploys static files to GitHub Pages on pushes to main. In repository Settings → Pages select GitHub Actions as the build source. All application paths are relative, so the project works at `/kingdoms-and-castles-reimagined/`.
+`npm run assets:export` exports the exact runtime meshes into `assets/meshes.json`. `blender --background --factory-startup --python-exit-code 1 --python tools/blender_export.py` builds an editable scene, GLB and actual CPU-rendered catalogue. CI provides the generated outputs as `original-blender-architecture` artifacts. It checks all three outputs exist and fails on Python errors. The authored asset factories remain the gameplay source; Blender serves inspection and editable export, rather than an unsupported claim that every model was hand sculpted.
+
+## Current limits
+
+Combat, raids, soldiers, active weapon towers, fire/firefighting, rivals, diplomacy and research are deferred. Wall columns stack to four levels and gatehouses allow walking through wall lines. Mounted defences, stairs and continuous wall-walk navigation are not implemented. Quarry and mine currently share the finite rock-deposit layer. Trees regrow on the felled tile; seasonal farms have no fully animated growth-stage model yet. Real mobile hardware, large-city GPU performance, long-run memory and accessibility remain unverified.
+
+GitHub Actions deploys the static project to Pages. POLIS is a separate repository and is not modified.

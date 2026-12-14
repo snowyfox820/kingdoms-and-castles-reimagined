@@ -19,18 +19,29 @@ Legend: [x] implemented; [~] partial foundation; [ ] planned. Completion refers 
 - [~] Mobile support: responsive layout and gesture code; real-device usability not certified.
 - [ ] Offline deployment: vendor pinned renderer and licence.
 
-## v0.2.0 — living settlement
+## v0.2.0 — playable alpha
 
-- [ ] Citizen IDs, deterministic PRNG state, professions and job priorities.
-- [ ] Homes, beds, household inventories, immigration and departure.
-- [ ] Happiness and hunger; explicit reasons in the citizen inspector.
-- [ ] Four-neighbour weighted pathfinding; roads improve speed; connected access checks.
-- [ ] Worker movement, carried items, construction materials and labour.
-- [ ] Tree chopping/regrowth, forester, quarry, stockpile and material conservation.
-- [ ] Construction cancellation/refunds and repair queue; save migration.
-- [ ] Regression: no duplicated materials, no unreachable jobs, no work while paused.
+- [x] Individual citizen identities, ages, homes, jobs/tasks, positions, cargo and health/needs.
+- [x] Deterministic route cache, road costs and visible movement.
+- [x] Hovel/cottage/manor capacities, immigration, births, deaths and housing upgrades.
+- [x] Local inventories, pickup/destination reservations and six-unit transport capacity.
+- [x] Construction deliveries, labour/progress, cancellation and salvage.
+- [x] Forester, quarry, mine, charcoal and blacksmith production chains.
+- [x] Seasonal farm/orchard, fishing, grain/windmill/bakery, granary and market buffers.
+- [x] Seasonal calendar and terrain appearance, pause / 1× / 3× / 10×.
+- [x] Services, happiness factors, annual taxation, warnings and inspectors.
+- [x] Four-level supported wall columns, adjacency battlements and road-replacing gatehouse.
+- [x] Save/load, export/import and v0.1.0 migration.
+- [x] 19 regressions including conservation, five-year survival, production chains and shortages.
+- [x] Actual browser progression reached Year 13; 19 residents and 13 buildings.
+- [~] Architectural expansion: original shared-geometry factories with distinctive role details; several workshops still share a cottage base.
+- [~] Blender pipeline: exact-runtime-mesh export, editable source, GLB and CPU-render job; verified editable .blend, GLB and actual CPU render in CI; outputs checked in.
+- [~] Employment is task-based rather than permanent profession assignment; children age before working.
+- [~] Tree regrowth returns on the original felled tile; separate forester planting actions and crop growth animation remain planned.
+- [ ] Autosave, broader save-schema validation and replay command log.
+- [ ] Mounted defence, connected wall-walk movement, stairs, raids and combat.
 
-## v0.3.0 — food, seasons and town services
+## v0.3.0 — deepen food, seasons and town services (baseline exists in v0.2.0)
 
 - [ ] Farms, orchards, harvest calendar, fertility, granaries and spoilage.
 - [ ] Markets and household fetching, charcoal, windmill and bakery.
