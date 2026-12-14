@@ -1,4 +1,4 @@
-name: Regression and browser evidence
+name: v0.2.1 regression, Blender and browser evidence
 on:
   push:
     branches: [main]
@@ -6,50 +6,47 @@ on:
 permissions:
   contents: read
 jobs:
-  regression:
+  blender-assets:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - id: assets
+        run: python3 tools/asset-status.py
+      - if: steps.assets.outputs.build == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
+      - if: steps.assets.outputs.build == 'true'
+        run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python tools/build_assets_v021.py
+      - run: test -s assets/v021/architecture.blend && test -s assets/v021/catalogue.glb && test -s assets/v021/metadata.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v021-generated-models
+          path: assets/v021
+  regression:
+    needs: blender-assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v021-generated-models
+          path: assets/v021
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --ignore-scripts
       - run: npm test
       - run: npx playwright install --with-deps chromium
-      - name: Serve and test browser
-        run: |
+      - run: |
           python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/kingdoms-http.log 2>&1 &
           npm run test:browser
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: foundation-browser-evidence
+          name: v021-browser-evidence
           path: test-results
-  blender-assets:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: npm install --ignore-scripts
-      - run: npm run assets:export
-      - name: Install Blender from Ubuntu package repository
-        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
-      - name: Build editable architecture scene and actual CPU render
-        run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python tools/blender_export.py
-      - name: Verify complete Blender output
-        run: test -s assets/architecture.blend && test -s assets/architecture.glb && test -s docs/evidence/blender-catalogue-v020.png
-      - uses: actions/upload-artifact@v4
-        with:
-          name: original-blender-architecture
-          path: |
-            assets/architecture.blend
-            assets/architecture.glb
-            assets/meshes.json
-            docs/evidence/blender-catalogue-v020.png
-  baseline-v020:
-    if: contains(github.event.head_commit.message, '[baseline]')
+  matched-performance:
+    if: contains(github.event.head_commit.message, '[benchmark]')
+    needs: blender-assets
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,6 +54,10 @@ jobs:
         with:
           ref: 15922f813e142f00a7267e0332d5e51ae1355b76
           path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: v021-generated-models
+          path: assets/v021
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -64,9 +65,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8081 --bind 127.0.0.1 --directory baseline &
-          BASELINE=1 node tools/benchmark-browser.mjs
+          python3 -m http.server 8082 --bind 127.0.0.1 &
+          BASELINE=1 BENCH_BASE=http://127.0.0.1:8081 node tools/benchmark-browser.mjs
+          BENCH_BASE=http://127.0.0.1:8082 node tools/benchmark-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v020-matched-baseline
+          name: v021-matched-benchmarks
           path: test-results

@@ -1,0 +1,2 @@
+import test from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{decode}from'../src/world.js';
+test('v0.2.0 to v0.2.1 migration preserves every original simulation field and footprint',()=>{const text=readFileSync(new URL('./fixtures/settlement-year13.json',import.meta.url),'utf8'),original=JSON.parse(text),migrated=decode(text);assert.equal(migrated.version,'0.2.1');const expected={...original,version:'0.2.1'};assert.deepEqual(migrated,expected);assert.equal(JSON.parse(text).version,'0.2.0');});

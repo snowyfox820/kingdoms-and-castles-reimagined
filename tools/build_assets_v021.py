@@ -49,9 +49,16 @@ class Mesh:
   for a,b in zip(rows,rows[1:]):
    for i in range(n):j=(i+1)%n;self.face([a[i],a[j],b[j],b[i]],c)
  def object(self,name,parent):
-  data=bpy.data.meshes.new(name);data.from_pydata(self.v,[],self.f);data.update();bm=bmesh.new();bm.from_mesh(data);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(data);bm.free()
+  counts={}
+  keys=[]
+  for face in self.f:
+   key=tuple(sorted(tuple(round(t,5)for t in self.v[i])for i in face));keys.append(key);counts[key]=counts.get(key,0)+1
+  faces=[];cells=[]
+  for face,cell,key in zip(self.f,self.c,keys):
+   if counts[key]==1:faces.append(face);cells.append(cell)
+  data=bpy.data.meshes.new(name);data.from_pydata(self.v,[],faces);data.update();bm=bmesh.new();bm.from_mesh(data);bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(data);bm.free()
   uv=data.uv_layers.new(name='Atlas UV')
-  for poly,cell in zip(data.polygons,self.c):
+  for poly,cell in zip(data.polygons,cells):
    # Each face maps inside its material cell with a gutter to avoid bleeding.
    count=len(poly.loop_indices)
    for j,li in enumerate(poly.loop_indices):
@@ -77,6 +84,11 @@ def roof(m,x,y,z,w,d,h,angle=0,cell=2,enclosed=False):
   wall=m.part('structure')
   for side in [-1,1]:
    wall.prism([(-w/2+.035,0),(0,h-.025),(w/2-.035,0)],.035,0,x=x-side*d/2*math.sin(angle),y=y+side*d/2*math.cos(angle),z=z,angle=angle)
+   trim=m.part('detail');ca=math.cos(angle);sa=math.sin(angle)
+   def end(a,t):return(x+a*ca-side*(d/2+.022)*sa,y+a*sa+side*(d/2+.022)*ca,z+t)
+   for a in [-1,1]:trim.beam(end(a*(w/2-.04),.015),end(0,h-.04),.019,1,4)
+   trim.beam(end(0,.015),end(0,h-.035),.019,1,4)
+   trim.beam(end(-w*.23,h*.45),end(w*.23,h*.45),.015,1,4)
  for s in [-1,1]:
   profile=[(0,h),(s*w/2,0),(s*w/2,-th),(0,h-th)]
   g.prism(profile,d,cell,x,y,z,angle)
@@ -162,6 +174,11 @@ def tower(m,x,y,w,h):
   for sy in [-1,1]:g.box(x+sx*w*.46,y+sy*w*.46,h/2,.07,.07,h,10)
  for z in [.45,h*.73]:
   for s in [-1,1]:g.box(x,y+s*(w/2+.006),z,.045,.015,.15,5)
+ for side in [-1,1]:
+  for i in range(max(2,round(w/.20))):
+   a=-w/2+.1+i*.20
+   g.prism([(-.025,0),(.045,.08),(.045,.13),(-.025,.13)],.06,10,x=x+a,y=y+side*(w/2+.018),z=h-.18)
+ g.box(x,y,h-.20,w+.045,w+.045,.035,10)
  parapet(m,x,y,h,w,d=w)
 def residence(kind,variant=0):
  m=Model(kind);m.base(.86,.86)if kind=='hovel'else None
@@ -428,7 +445,7 @@ for kind,root in roots.items():
  minv=[min(v[i]for v in coords)for i in range(3)];maxv=[max(v[i]for v in coords)for i in range(3)]
  tris=0;verts=0
  for o in children:o.data.calc_loop_triangles();tris+=len(o.data.loop_triangles);verts+=len(o.data.vertices)
- footprint=CATALOG.get(kind,[1,1]);metadata[kind]={'footprint':footprint,'entrance':[0,-footprint[1]/2], 'bounds':{'min':minv,'max':maxv},'triangles':tris,'vertices':verts,'materials':1,'parts':[o.name for o in children],'origin':'ground','forward':'-Z in runtime'}
+ footprint=CATALOG.get(kind,[1,1]);metadata[kind]={'footprint':footprint,'entrance':[0,footprint[1]/2], 'bounds':{'min':minv,'max':maxv},'triangles':tris,'vertices':verts,'materials':1,'parts':[o.name for o in children],'origin':'ground','forward':'+Z in runtime'}
  if kind in CATALOG:
   assert maxv[0]-minv[0]<=footprint[0]+.08,(kind,'too wide',minv,maxv)
   assert maxv[1]-minv[1]<=footprint[1]+.08,(kind,'too deep',minv,maxv)
