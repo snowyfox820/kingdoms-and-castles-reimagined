@@ -1,0 +1,349 @@
+{
+  "commit": "35d86b9a81ee3b6081ce64e0d55e3ecb5d7690b0",
+  "run": 49224077076,
+  "note": "Intermediate reconstruction before final failed-route caching and flat materials. Software renderer; do not extrapolate to native hardware.",
+  "results": [
+    {
+      "version": "0.2.0",
+      "buildings": 1,
+      "citizens": 8,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 187,
+      "fps": 6.199874676330072,
+      "median": 166.59999999999854,
+      "p95": 183.29999999999927,
+      "p99": 183.40000000000146,
+      "onePercentLowFPS": 5.216484089723506,
+      "heap": 10600000,
+      "diagnostics": "18 draw calls · 17k triangles"
+    },
+    {
+      "version": "0.2.0",
+      "buildings": 1,
+      "citizens": 8,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 188,
+      "fps": 6.261928474121249,
+      "median": 166.59999999999854,
+      "p95": 166.79999999999563,
+      "p99": 183.3000000000029,
+      "onePercentLowFPS": 5.454049631851585,
+      "heap": 11200000,
+      "diagnostics": "18 draw calls · 17k triangles"
+    },
+    {
+      "version": "0.2.0",
+      "buildings": 25,
+      "citizens": 40,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 148,
+      "fps": 4.92027819518877,
+      "median": 200,
+      "p95": 216.70000000000437,
+      "p99": 233.29999999999927,
+      "onePercentLowFPS": 4.286326618088278,
+      "heap": 19300000,
+      "diagnostics": "53 draw calls · 37k triangles"
+    },
+    {
+      "version": "0.2.0",
+      "buildings": 25,
+      "citizens": 40,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 145,
+      "fps": 4.81573983048596,
+      "median": 200.10000000000582,
+      "p95": 233.29999999999927,
+      "p99": 249.90000000000146,
+      "onePercentLowFPS": 4.000800160031995,
+      "heap": 17100000,
+      "diagnostics": "54 draw calls · 37k triangles"
+    },
+    {
+      "version": "0.2.0",
+      "buildings": 100,
+      "citizens": 150,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 86,
+      "fps": 2.8501169873600634,
+      "median": 350,
+      "p95": 383.3000000000029,
+      "p99": 400,
+      "onePercentLowFPS": 2.5,
+      "heap": 29400000,
+      "diagnostics": "53 draw calls · 97k triangles"
+    },
+    {
+      "version": "0.2.0",
+      "buildings": 100,
+      "citizens": 150,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 43,
+      "fps": 1.3864438038859113,
+      "median": 349.90000000000146,
+      "p95": 1683.300000000003,
+      "p99": 2249.7999999999956,
+      "onePercentLowFPS": 0.4444839541292568,
+      "heap": 21700000,
+      "diagnostics": "54 draw calls · 97k triangles"
+    },
+    {
+      "version": "0.2.0",
+      "buildings": 250,
+      "citizens": 400,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 55,
+      "fps": 1.8062575329149364,
+      "median": 550.0999999999985,
+      "p95": 616.6000000000058,
+      "p99": 633.2999999999993,
+      "onePercentLowFPS": 1.579030475288175,
+      "heap": 16100000,
+      "diagnostics": "53 draw calls · 218k triangles"
+    },
+    {
+      "version": "0.2.0",
+      "buildings": 250,
+      "citizens": 400,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 10,
+      "fps": 0.3152873371146798,
+      "median": 650,
+      "p95": 9599.599999999999,
+      "p99": 9599.599999999999,
+      "onePercentLowFPS": 0.10417100712529691,
+      "heap": 37300000,
+      "diagnostics": "54 draw calls · 218k triangles"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 1,
+      "citizens": 8,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 312,
+      "fps": 10.389437405304617,
+      "median": 100,
+      "p95": 100.10000000000218,
+      "p99": 116.69999999999891,
+      "onePercentLowFPS": 8,
+      "heap": 14300000,
+      "diagnostics": "11 draw calls · 19k triangles · 8 citizens · High\nSim 0.0ms · submit 0.6ms · 16 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 1,
+      "citizens": 8,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 314,
+      "fps": 10.464364506475238,
+      "median": 100,
+      "p95": 100.10000000000036,
+      "p99": 116.59999999999854,
+      "onePercentLowFPS": 8.57081637025912,
+      "heap": 14300000,
+      "diagnostics": "11 draw calls · 19k triangles · 8 citizens · High\nSim 0.0ms · submit 0.5ms · 16 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 25,
+      "citizens": 40,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 207,
+      "fps": 6.89995400030667,
+      "median": 150,
+      "p95": 150.10000000000218,
+      "p99": 166.6999999999971,
+      "onePercentLowFPS": 5.997600959616145,
+      "heap": 15200000,
+      "diagnostics": "37 draw calls · 43k triangles · 40 citizens · High\nSim 0.0ms · submit 0.6ms · 27 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 25,
+      "citizens": 40,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 193,
+      "fps": 6.423548128351162,
+      "median": 150,
+      "p95": 166.70000000000073,
+      "p99": 183.29999999999927,
+      "onePercentLowFPS": 5.454049631851693,
+      "heap": 20500000,
+      "diagnostics": "40 draw calls · 46k triangles · 40 citizens · High\nSim 3.5ms · submit 1.0ms · 28 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 100,
+      "citizens": 150,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 99,
+      "fps": 3.2862088767472484,
+      "median": 300,
+      "p95": 333.2999999999993,
+      "p99": 350,
+      "onePercentLowFPS": 2.857142857142857,
+      "heap": 17100000,
+      "diagnostics": "83 draw calls · 115k triangles · 150 citizens · High\nSim 0.0ms · submit 0.8ms · 31 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 100,
+      "citizens": 150,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 75,
+      "fps": 2.493840214669766,
+      "median": 300,
+      "p95": 733.3000000000029,
+      "p99": 950,
+      "onePercentLowFPS": 1.0526315789473684,
+      "heap": 23100000,
+      "diagnostics": "87 draw calls · 122k triangles · 150 citizens · High\nSim 0.1ms · submit 1.0ms · 32 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 250,
+      "citizens": 400,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 53,
+      "fps": 1.7555889007032266,
+      "median": 583.2999999999956,
+      "p95": 600,
+      "p99": 616.7000000000007,
+      "onePercentLowFPS": 1.6215339711366934,
+      "heap": 17100000,
+      "diagnostics": "91 draw calls · 263k triangles · 400 citizens · High\nSim 0.0ms · submit 1.3ms · 31 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 250,
+      "citizens": 400,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 24,
+      "fps": 0.7920373841645343,
+      "median": 600,
+      "p95": 2916.5,
+      "p99": 2983.2000000000007,
+      "onePercentLowFPS": 0.33521051220166254,
+      "heap": 26000000,
+      "diagnostics": "97 draw calls · 282k triangles · 400 citizens · High\nSim 0.2ms · submit 1.4ms · 32 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 500,
+      "citizens": 1000,
+      "active": false,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 29,
+      "fps": 0.9592897286533217,
+      "median": 1066.7000000000044,
+      "p95": 1100,
+      "p99": 1116.699999999997,
+      "onePercentLowFPS": 0.8954956568460666,
+      "heap": 17100000,
+      "diagnostics": "175 draw calls · 516k triangles · 1000 citizens · High\nSim 0.0ms · submit 1.1ms · 31 geometries"
+    },
+    {
+      "version": "0.2.1",
+      "buildings": 500,
+      "citizens": 1000,
+      "active": true,
+      "viewport": [
+        1440,
+        900
+      ],
+      "environment": "GitHub Actions Chromium; software rendering, not native Mac",
+      "frames": 13,
+      "fps": 0.43184634242757475,
+      "median": 1116.6000000000058,
+      "p95": 6883.100000000006,
+      "p99": 6883.100000000006,
+      "onePercentLowFPS": 0.14528337522337306,
+      "heap": 19300000,
+      "diagnostics": "185 draw calls · 550k triangles · 1000 citizens · High\nSim 0.3ms · submit 1.6ms · 32 geometries"
+    }
+  ]
+}

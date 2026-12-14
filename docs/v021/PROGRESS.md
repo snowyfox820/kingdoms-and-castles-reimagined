@@ -1,6 +1,6 @@
 # v0.2.1 reconstruction progress
 
-Current stage: baseline/diagnostics and architectural benchmark.
+Current stage: functioning v0.2.1 deployed; final flat-material revision generating and validating. See ACCEPTANCE.md for the release assessment.
 
 The attached 3,085-line brief is the acceptance specification. Existing 24 gameplay footprints are retained; cottage remains 2×2 and manor 3×2 to preserve saves. Proposed reduced floor/door/citizen heights are adopted within those plots using yards and secondary architecture, not stretched houses.
 
@@ -37,3 +37,5 @@ Large-workload diagnosis: local 100-tick diagnostics found dense synthetic world
 Native comparison setup: benchmarks/v020 contains the archived user-owned v0.2.0 source at 15922f8, changed only to load labelled synthetic fixtures, start paused and collect a 5-second warm-up plus 30-second benchmark. It is a comparison lab, not the live game. Current ?stress=1|25|100|250|500&benchmark=1 loads the same fixture family; the old save/render capacity excludes the 1,000-citizen case. No browser uploads or existing saves are modified by these fixtures.
 
 Deployment issue: generated assets completed and were committed, but deploy-pages intermittently could not see the just-uploaded Pages artifact. Add a short visibility delay and redeploy from the committed asset checkpoint; do not mark a failed deployment as success.
+
+Player-directed material revision: replace every atlas cell with its uniform palette colour, remove all grain/masonry/tile/mottling noise, use flat shading and plain blue water. Original beam/roof-course/window/opening geometry remains. Rebuild GLBs, thumbnails and Blender renders together; do not swap only the runtime atlas and leave inspection assets inconsistent. Source c7aca0a triggers generation and final browser regression.

@@ -43,7 +43,7 @@ This is a visual sandbox. Citizens, construction labour, replenishable resources
 
 ## 0.2.1 — visual, technical and UX reconstruction
 
-- Architecture now originates in Blender Python and is loaded from exported GLB meshes in both game and Asset Studio. One shared 512px atlas; actual model thumbnails, editable scene, geometry/UV/footprint metadata and preview renders.
+- Architecture now originates in Blender Python and is loaded from exported GLB meshes in both game and Asset Studio. One shared flat-colour 512px palette atlas; actual model thumbnails, editable scene, geometry/UV/footprint metadata and preview renders.
 - Three cottage and two keep prototypes reviewed; two geometric refinement passes corrected gables, foundations, structural framing, tower crowns and preview cameras.
 - All 24 original types receive independent compositions. Existing footprints and all v0.2.0 save fields are preserved. Citizen height is now ~0.21 world units.
 - Compact HUD, contextual inspectors, dismissible tutorial and settings-contained diagnostics replace the permanent website-style panels.
@@ -53,4 +53,6 @@ This is a visual sandbox. Citizens, construction labour, replenishable resources
 - Free manual tree marking/harvesting provides a tested physical recovery path from zero wood, without injecting universal inventory resources.
 - Asset Studio gains angles, wireframe/silhouette/greyscale, comparisons, scale references, bounds and mesh/file metrics.
 - Synthetic village/town/fortress demonstrations and fixed-size benchmark fixtures are explicitly labelled.
-- 22 local simulation/migration/recovery checks pass; generated-asset validation and browser/benchmark release checks run in CI. See docs/v021 for final verified status and remaining limits.
+- 23 local checks pass, including generated-asset validation. The final simulation source passed actual Chromium construction, save/load, HUD, demonstration and Asset Studio checks in CI run 49244562409.
+- Materials revised at player request: removed wood grain, brick seams, roof patterns and plaster mottling; retained structural geometry and flat shading. Water now has a plain blue surface.
+- See docs/v021/ACCEPTANCE.md for measured results and remaining limits.

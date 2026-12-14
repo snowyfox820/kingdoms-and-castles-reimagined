@@ -2,7 +2,7 @@
 
 Independent medieval city-builder with original Blender architecture and a browser simulation. Inspired by Kingdoms and Castles; unaffiliated with Lion Shield, with no extracted proprietary assets.
 
-[Play](https://snowyfox820.github.io/kingdoms-and-castles-reimagined/) · [Asset Studio](https://snowyfox820.github.io/kingdoms-and-castles-reimagined/?inspect=house) · [Development and acceptance record](docs/v021/PROGRESS.md) · [Scale standard](docs/v021/VISUAL_STANDARD.md) · [Economy](docs/ECONOMY.md)
+[Play](https://snowyfox820.github.io/kingdoms-and-castles-reimagined/) · [Asset Studio](https://snowyfox820.github.io/kingdoms-and-castles-reimagined/?inspect=house) · [Release assessment](docs/v021/ACCEPTANCE.md) · [Development record](docs/v021/PROGRESS.md) · [Scale standard](docs/v021/VISUAL_STANDARD.md) · [Economy](docs/ECONOMY.md)
 
 ## Play
 
@@ -14,7 +14,7 @@ Existing v0.2.0 saves retain their footprints, inventories, tasks, routes, citiz
 
 ## Architecture and assets
 
-`tools/build_assets_v021.py` is the modelling source. Blender creates custom wall panels with openings, inset frames, arches, physical roof slabs/courses, independently composed workshops, modular castle pieces and vegetation. The exported GLB catalogue, a shared 512px atlas, actual rendered thumbnails, editable `.blend`, metadata and multi-angle previews are in `assets/v021` and `docs/v021/renders`. Both the game and Asset Studio load those exported meshes.
+`tools/build_assets_v021.py` is the modelling source. Blender creates custom wall panels with openings, inset frames, arches, physical roof slabs/courses, independently composed workshops, modular castle pieces and vegetation. The exported GLB catalogue, a shared flat-colour 512px palette atlas, actual rendered thumbnails, editable `.blend`, metadata and multi-angle previews are in `assets/v021` and `docs/v021/renders`. Both the game and Asset Studio load those exported meshes.
 
 The renderer caches static instances per chunk, updates foliage separately from land, interpolates citizens and pools their meshes. The simulation uses fixed 10 Hz ticks, occupancy/reservation indexes and cached road-weighted A* routes. Failed routes are cached until occupancy changes. Graphics settings do not change the simulation.
 

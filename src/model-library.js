@@ -3,7 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 export {box,material} from './assets.js'; // Simple editor/terrain overlays; architecture originates in Blender.
 const models=new Map();export let metadata=null;
 export async function loadModels(){
- const started=performance.now();const [gltf,meta]=await Promise.all([new GLTFLoader().loadAsync(new URL('../assets/v021/catalogue.glb?v=021d',import.meta.url).href),fetch(new URL('../assets/v021/metadata.json?v=021d',import.meta.url)).then(r=>{if(!r.ok)throw Error('Asset metadata unavailable');return r.json();})]);
+ const started=performance.now();const [gltf,meta]=await Promise.all([new GLTFLoader().loadAsync(new URL('../assets/v021/catalogue.glb?v=021e',import.meta.url).href),fetch(new URL('../assets/v021/metadata.json?v=021e',import.meta.url)).then(r=>{if(!r.ok)throw Error('Asset metadata unavailable');return r.json();})]);
  metadata=meta;
  for(const name of Object.keys(meta.assets)){const root=gltf.scene.getObjectByName(name);if(!root)throw Error(`Missing exported asset: ${name}`);root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.roughness=1;o.material.flatShading=true;o.material.metalness=0;if(o.name.includes('__sails')){o.geometry=o.geometry.clone();o.geometry.translate(0,-.91,.49);o.position.set(0,.91,-.49);}}});models.set(name,root);}
  metadata.loadMs=performance.now()-started;return metadata;
