@@ -1,4 +1,4 @@
-import {View} from './render.js';import {createWorld,place,validate,demolish,step,encode,decode,TYPES} from './world.js';
+import {View} from './render.js?v=010b';import {createWorld,place,validate,demolish,step,encode,decode,TYPES} from './world.js?v=010b';
 const $=id=>document.getElementById(id),inspect=new URLSearchParams(location.search).get('inspect');let world=createWorld(),tool=null,rotation=0,hover=null,frames=[],benchmark=null,acc=0,last=performance.now();
 function notice(s){$('notice').textContent=s;}function stats(){$('wood').textContent=world.wood;$('stone').textContent=world.stone;$('count').textContent=world.buildings.length;}
 try{const view=new View($('world'),!!inspect);if(inspect){$('intro').hidden=$('resources').hidden=$('build').hidden=$('save').hidden=$('load').hidden=$('grid').hidden=true;$('inspect-panel').hidden=false;const type=TYPES[inspect]?inspect:'house';$('asset').value=type;view.asset(type);$('asset-title').textContent=TYPES[type].name;$('asset').onchange=()=>{view.asset($('asset').value);$('asset-title').textContent=TYPES[$('asset').value].name;};}else view.world(world);
