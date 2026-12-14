@@ -23,3 +23,11 @@ This is a visual sandbox. Citizens, construction labour, replenishable resources
 - Wall levels to four and passable gatehouses. Combat is not implemented.
 - 15 simulation regressions, including a five-year self-sustaining settlement and resource conservation.
 - Blender background startup is blocked by a Metal initialisation crash in this execution environment. Runtime geometry is original procedural work; Blender output is not claimed.
+
+## 0.2.0-alpha.2 — validation and asset pipeline
+
+- Gatehouses can replace roads; active routes replan around new construction.
+- Adjacent walls omit internal battlements; upper-level removal preserves the supporting column.
+- Full-chain production, storage/reassignment and road/gate regressions (18 total).
+- Browser event-panel test corrected; failures now capture screenshots and page text.
+- Reproducible exact-runtime-geometry export into an editable Blender scene, GLB and actual CPU-rendered catalogue, built on CI to avoid the local Metal startup failure.

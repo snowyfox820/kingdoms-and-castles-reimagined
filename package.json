@@ -3,6 +3,13 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "scripts": {"test": "node --test tests/logic.test.js", "test:browser": "node tests/browser.mjs"},
-  "devDependencies": {"playwright": "1.49.1"}
+  "scripts": {
+    "test": "node --test tests/logic.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "assets:export": "node tools/export-models.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1",
+    "three": "0.170.0"
+  }
 }

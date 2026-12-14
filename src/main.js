@@ -1,5 +1,5 @@
-import {View} from './render.js?v=020';
-import {createWorld,place,validate,demolish,step,encode,decode,TYPES,RESOURCES,summary,calendar,warnings,buildingAt,upgrade} from './world.js?v=020';
+import {View} from './render.js?v=020b';
+import {createWorld,place,validate,demolish,step,encode,decode,TYPES,RESOURCES,summary,calendar,warnings,buildingAt,upgrade} from './world.js?v=020b';
 const $=id=>document.getElementById(id),inspect=new URLSearchParams(location.search).get('inspect');
 let world=createWorld(),tool=null,rotation=0,hover=null,speed=1,selected=null,category='Town',last=performance.now(),acc=0,refreshAt=0,terrainAt=0,benchmark=null;
 const ICONS={hovel:'⌂',house:'⌂',manor:'♜',keep:'♜',road:'⌁',well:'◉',square:'◇',church:'†',farm:'≋',orchard:'♧',granary:'▤',windmill:'✣',bakery:'♨',market:'⚖',fishing:'≈',forester:'♣',quarry:'◆',ironmine:'⛏',charcoal:'●',blacksmith:'⚒',stockpile:'▰',wall:'▥',tower:'♜',gate:'Π'};
