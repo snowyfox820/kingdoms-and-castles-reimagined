@@ -1,7 +1,7 @@
 import * as T from 'three';
-import {CameraView} from './camera.js?v=021b';
-import {SIZE,footprint,TYPES,buildingAt} from './world.js?v=021b';
-import {building,box,material,setInspectionMaterial,metadata} from './model-library.js?v=021b';
+import {CameraView} from './camera.js?v=021c';
+import {SIZE,footprint,TYPES,buildingAt} from './world.js?v=021c';
+import {building,box,material,setInspectionMaterial,metadata} from './model-library.js?v=021c';
 const terrainGeo=new T.BoxGeometry(1,.24,1),terrainMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:1}),waterGeo=new T.PlaneGeometry(170,170),cube=new T.BoxGeometry(1,1,1);
 const waterMat=new T.ShaderMaterial({uniforms:{time:{value:0}},vertexShader:'varying vec2 p; void main(){vec4 v=modelMatrix*vec4(position,1.0);p=v.xz;gl_Position=projectionMatrix*viewMatrix*v;}',fragmentShader:'varying vec2 p;uniform float time;void main(){float wave=sin(p.x*2.1+p.y*.8+time*.4)*sin(p.y*1.7-time*.35);float glint=smoothstep(.91,1.0,wave)*.12;vec3 c=mix(vec3(.13,.43,.62),vec3(.20,.57,.72),.5+.12*wave);gl_FragColor=vec4(c+glint,1.0);}'});
 const actorColors=[new T.Color('#647c91'),new T.Color('#a76548')],white=new T.Color('#ffffff');
@@ -36,7 +36,7 @@ export class View extends CameraView{
  for(let level=0;level<count;level++){let mask;if(b.type==='wall')mask=level===count-1?this.wallMask(w,b):15;if(b.type==='road'){mask=0;for(const[dx,dz,bit]of [[-1,0,1],[1,0,2],[0,1,4],[0,-1,8]]){const n=buildingAt(w,b.x+dx,b.z+dz);if(n&&['road','gate'].includes(n.type))mask|=bit;}}
  const g=building(b.type,{stage,mask,inventory:b.inv,crop,detail:this.quality!=='Low'});g.position.set(cx,.006+level*.78,cz);g.rotation.y=b.rotation*Math.PI/2;
  for(const child of [...g.children])if(child.userData.part==='sails'||child.userData.part==='boat'){g.remove(child);const holder=new T.Group();holder.position.copy(g.position);holder.rotation.copy(g.rotation);holder.add(child);chunk.dynamic.add(holder);chunk.parts.push({id:b.id,mesh:child,kind:child.userData.part,baseY:child.position.y});if(child.userData.part==='boat'){child.position.z+=.52;child.position.y-=.19;}else child.rotation.z=this.sailPhase?.get(b.id)||0;}source.add(g);}
- if(!b.complete){const scaffold=new T.Group();const[w,h]=TYPES[b.type].size;for(const x of [-w*.4,w*.4])for(const z of [-h*.4,h*.4])box(scaffold,x,.26,z,.025,.52,.025,'#927348');box(scaffold,0,.27,-h*.4,w*.85,.025,.025,'#927348');scaffold.position.set(cx,.006,cz);source.add(scaffold);}}
+ if(!b.complete){const scaffold=new T.Group();const[w,h]=TYPES[b.type].size;for(const x of [-w*.4,w*.4])for(const z of [-h*.4,h*.4])box(scaffold,x,.26,z,.025,.52,.025,'#927348');box(scaffold,0,.27,-h*.4,w*.85,.025,.025,'#927348');const delivered=Object.entries(b.delivered).filter(([,n])=>n>0);delivered.slice(0,3).forEach(([r,n],i)=>box(scaffold,-.25+i*.18,.08,0,.13,Math.min(.20,.04+n*.008),.16,r==='stone'?'#a9ab99':'#9d7751'));scaffold.position.set(cx,.006,cz);source.add(scaffold);}}
  this.batch(source,chunk.static,false);}
  this.animateParts=[...this.buildingChunks.values()].flatMap(c=>c.parts);
  }

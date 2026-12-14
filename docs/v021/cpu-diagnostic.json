@@ -1,0 +1,6 @@
+{
+  "description": "100 deterministic simulation ticks per synthetic fixture on local bundled Node. Diagnostic samples, not GPU/browser FPS benchmarks. First before samples overlapped a later diagnostic process; do not treat ratios as controlled speed-up measurements.",
+  "before_unreachable_cache_ms": [{"buildings":25,"citizens":40,"ms":117.351917},{"buildings":100,"citizens":150,"ms":5162.0545},{"buildings":250,"citizens":400,"ms":35679.519375},{"buildings":500,"citizens":1000,"ms":50276.320375}],
+  "after_unreachable_cache_ms": [{"buildings":25,"citizens":40,"ms":26.820959},{"buildings":100,"citizens":150,"ms":240.415792},{"buildings":250,"citizens":400,"ms":1892.764083},{"buildings":500,"citizens":1000,"ms":4075.795042}],
+  "finding": "Repeated unreachable source routes dominated dense fixtures. Failed-route results are now cached until the occupancy revision changes; delivery sources/production slots are indexed. Large active-city frame-time targets still require browser evidence."
+}
