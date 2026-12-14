@@ -34,7 +34,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 346516
+      "bytes": 269636
     },
     "hovel": {
       "footprint": [
@@ -68,7 +68,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 170976
+      "bytes": 94092
     },
     "house": {
       "footprint": [
@@ -102,7 +102,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 273780
+      "bytes": 196904
     },
     "manor": {
       "footprint": [
@@ -136,7 +136,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 330604
+      "bytes": 253732
     },
     "road": {
       "footprint": [
@@ -168,7 +168,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 86104
+      "bytes": 9228
     },
     "well": {
       "footprint": [
@@ -202,7 +202,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 119488
+      "bytes": 42608
     },
     "square": {
       "footprint": [
@@ -235,7 +235,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 103272
+      "bytes": 26396
     },
     "church": {
       "footprint": [
@@ -269,7 +269,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 208476
+      "bytes": 131592
     },
     "farm": {
       "footprint": [
@@ -303,7 +303,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 240964
+      "bytes": 164092
     },
     "orchard": {
       "footprint": [
@@ -336,7 +336,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 228592
+      "bytes": 151716
     },
     "granary": {
       "footprint": [
@@ -371,7 +371,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 185256
+      "bytes": 108368
     },
     "windmill": {
       "footprint": [
@@ -406,7 +406,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 135308
+      "bytes": 58420
     },
     "bakery": {
       "footprint": [
@@ -441,7 +441,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 204068
+      "bytes": 127180
     },
     "market": {
       "footprint": [
@@ -475,7 +475,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 121216
+      "bytes": 44336
     },
     "fishing": {
       "footprint": [
@@ -510,7 +510,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 177916
+      "bytes": 101028
     },
     "forester": {
       "footprint": [
@@ -545,7 +545,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 134004
+      "bytes": 57120
     },
     "quarry": {
       "footprint": [
@@ -579,7 +579,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 97364
+      "bytes": 20484
     },
     "ironmine": {
       "footprint": [
@@ -613,7 +613,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 115336
+      "bytes": 38456
     },
     "charcoal": {
       "footprint": [
@@ -648,7 +648,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 135692
+      "bytes": 58804
     },
     "blacksmith": {
       "footprint": [
@@ -683,7 +683,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 128912
+      "bytes": 52028
     },
     "stockpile": {
       "footprint": [
@@ -719,7 +719,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 120204
+      "bytes": 43320
     },
     "wall": {
       "footprint": [
@@ -752,7 +752,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 102808
+      "bytes": 25936
     },
     "tower": {
       "footprint": [
@@ -786,7 +786,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 124268
+      "bytes": 47384
     },
     "gate": {
       "footprint": [
@@ -820,7 +820,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 108376
+      "bytes": 31492
     },
     "wall_0": {
       "footprint": [
@@ -853,7 +853,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 102824
+      "bytes": 25948
     },
     "road_0": {
       "footprint": [
@@ -885,7 +885,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 86116
+      "bytes": 9236
     },
     "wall_1": {
       "footprint": [
@@ -918,7 +918,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 100304
+      "bytes": 23428
     },
     "road_1": {
       "footprint": [
@@ -950,7 +950,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87156
+      "bytes": 10280
     },
     "wall_2": {
       "footprint": [
@@ -983,7 +983,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 100304
+      "bytes": 23428
     },
     "road_2": {
       "footprint": [
@@ -1015,7 +1015,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87156
+      "bytes": 10280
     },
     "wall_3": {
       "footprint": [
@@ -1048,7 +1048,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 97780
+      "bytes": 20908
     },
     "road_3": {
       "footprint": [
@@ -1080,7 +1080,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87996
+      "bytes": 11120
     },
     "wall_4": {
       "footprint": [
@@ -1113,7 +1113,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 98620
+      "bytes": 21748
     },
     "road_4": {
       "footprint": [
@@ -1145,7 +1145,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87156
+      "bytes": 10280
     },
     "wall_5": {
       "footprint": [
@@ -1178,7 +1178,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 96100
+      "bytes": 19224
     },
     "road_5": {
       "footprint": [
@@ -1210,7 +1210,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87996
+      "bytes": 11120
     },
     "wall_6": {
       "footprint": [
@@ -1243,7 +1243,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 96100
+      "bytes": 19224
     },
     "road_6": {
       "footprint": [
@@ -1275,7 +1275,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87996
+      "bytes": 11120
     },
     "wall_7": {
       "footprint": [
@@ -1308,7 +1308,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 93580
+      "bytes": 16704
     },
     "road_7": {
       "footprint": [
@@ -1340,7 +1340,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 88840
+      "bytes": 11960
     },
     "wall_8": {
       "footprint": [
@@ -1373,7 +1373,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 98620
+      "bytes": 21748
     },
     "road_8": {
       "footprint": [
@@ -1405,7 +1405,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87156
+      "bytes": 10280
     },
     "wall_9": {
       "footprint": [
@@ -1438,7 +1438,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 96100
+      "bytes": 19224
     },
     "road_9": {
       "footprint": [
@@ -1470,7 +1470,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87996
+      "bytes": 11120
     },
     "wall_10": {
       "footprint": [
@@ -1503,7 +1503,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 96108
+      "bytes": 19232
     },
     "road_10": {
       "footprint": [
@@ -1535,7 +1535,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 88004
+      "bytes": 11124
     },
     "wall_11": {
       "footprint": [
@@ -1568,7 +1568,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 93588
+      "bytes": 16712
     },
     "road_11": {
       "footprint": [
@@ -1600,7 +1600,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 88844
+      "bytes": 11968
     },
     "wall_12": {
       "footprint": [
@@ -1633,7 +1633,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 94428
+      "bytes": 17552
     },
     "road_12": {
       "footprint": [
@@ -1665,7 +1665,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 88004
+      "bytes": 11124
     },
     "wall_13": {
       "footprint": [
@@ -1698,7 +1698,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 91904
+      "bytes": 15028
     },
     "road_13": {
       "footprint": [
@@ -1730,7 +1730,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 88844
+      "bytes": 11968
     },
     "wall_14": {
       "footprint": [
@@ -1763,7 +1763,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 91904
+      "bytes": 15028
     },
     "road_14": {
       "footprint": [
@@ -1795,7 +1795,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 88844
+      "bytes": 11968
     },
     "wall_15": {
       "footprint": [
@@ -1828,7 +1828,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 89376
+      "bytes": 12496
     },
     "road_15": {
       "footprint": [
@@ -1860,7 +1860,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 89688
+      "bytes": 12812
     },
     "broadleaf_0": {
       "footprint": [
@@ -1891,7 +1891,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 98852
+      "bytes": 21980
     },
     "conifer_0": {
       "footprint": [
@@ -1922,7 +1922,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 99124
+      "bytes": 22252
     },
     "broadleaf_1": {
       "footprint": [
@@ -1953,7 +1953,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 98852
+      "bytes": 21980
     },
     "conifer_1": {
       "footprint": [
@@ -1984,7 +1984,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 99124
+      "bytes": 22252
     },
     "broadleaf_2": {
       "footprint": [
@@ -2015,7 +2015,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 98852
+      "bytes": 21980
     },
     "conifer_2": {
       "footprint": [
@@ -2046,7 +2046,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 99128
+      "bytes": 22252
     },
     "sapling": {
       "footprint": [
@@ -2077,7 +2077,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 88344
+      "bytes": 11468
     },
     "stump": {
       "footprint": [
@@ -2108,7 +2108,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 85312
+      "bytes": 8440
     },
     "bush": {
       "footprint": [
@@ -2139,7 +2139,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 87288
+      "bytes": 10416
     },
     "stone_deposit": {
       "footprint": [
@@ -2170,7 +2170,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 94216
+      "bytes": 17344
     },
     "iron_deposit": {
       "footprint": [
@@ -2201,7 +2201,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 95056
+      "bytes": 18184
     },
     "prototype_cottage_1": {
       "footprint": [
@@ -2235,7 +2235,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 222536
+      "bytes": 145656
     },
     "prototype_cottage_2": {
       "footprint": [
@@ -2269,7 +2269,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 273908
+      "bytes": 197028
     },
     "prototype_cottage_3": {
       "footprint": [
@@ -2303,7 +2303,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 273908
+      "bytes": 197028
     },
     "prototype_keep_1": {
       "footprint": [
@@ -2338,7 +2338,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 298192
+      "bytes": 221308
     },
     "prototype_keep_2": {
       "footprint": [
@@ -2373,7 +2373,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 346648
+      "bytes": 269768
     },
     "citizen": {
       "footprint": [
@@ -2404,7 +2404,7 @@
       ],
       "origin": "ground",
       "forward": "+Z in runtime",
-      "bytes": 89828
+      "bytes": 12956
     }
   },
   "canonical": {
@@ -2415,5 +2415,5 @@
     512,
     512
   ],
-  "generator_sha256": "8060169506ffd8f834f6fe7c25f2c712c1c172be7380d24fbd77f52655c82207"
+  "generator_sha256": "8dfc9a021f595ad3b116d579a6f69840dc0b43d5e0ac8bf975605c34a502c98d"
 }
