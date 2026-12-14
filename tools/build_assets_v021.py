@@ -9,20 +9,16 @@ OUT=os.path.join(ROOT,'assets','v021');os.makedirs(OUT,exist_ok=True)
 PREVIEW=os.path.join(ROOT,'docs','v021','renders');os.makedirs(PREVIEW,exist_ok=True)
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 PALETTE=['E1CDA5','69452B','B96536','B9B8A9','909486','304C52','C5AD75','648C53','406E44','B79A68','DDD9C8','493120','839269','4E5350','D5C5A0','AD7A45', '789E5C','295A39','96B56B','DCB65D','9A693D','365951','CEDCE0','A25738', '8F4842','487D83','AC9B75','695B49','557C49','3F462F','A8794E','C9BE9C']
-# One shared 512px, 8×4 atlas. Broad patterns, consistent texel density.
-W=512;H=512;pixels=[];rng=random.Random(21)
+# Shared flat-colour palette: no grain, brick lines, mottling or painted tile noise.
+# Low-poly geometry and lighting supply surface definition at every zoom level.
+W=512;H=512;pixels=[]
 for y in range(H):
  for x in range(W):
-  cell=(y//128)*8+x//64;hex=PALETTE[cell];u=x%64;v=y%128
-  variation=.025*math.sin(u*.35)+.018*math.cos(v*.23)
-  if cell in [1,11,20,30]:variation+=.075*math.sin(u*.8+math.sin(v*.06)*1.5)
-  if cell in [3,4,10]:
-   row=v//22;seam=(v%22<2 or (u+(row%2)*17)%34<2);variation+=-.12 if seam else .025*math.sin(row*2.9+u//34)
-  if cell==2:variation+=(-.17 if v%18<2 else .04*math.sin((u//14)*2+(v//18)*.8))
-  if cell==0:variation+=.012*math.sin(u*.12+v*.09)
-  rgb=[int(hex[i:i+2],16)/255 for i in (0,2,4)];pixels.extend([max(0,min(1,c+variation)) for c in rgb]+[1])
+  cell=(y//128)*8+x//64;hex=PALETTE[cell]
+  rgb=[int(hex[i:i+2],16)/255 for i in (0,2,4)]
+  pixels.extend(rgb+[1])
 img=bpy.data.images.new('Shared medieval atlas 512',width=W,height=H);img.pixels.foreach_set(pixels);img.filepath_raw=os.path.join(OUT,'medieval-atlas.png');img.file_format='PNG';img.save();img.pack()
-mat=bpy.data.materials.new('Shared atlas');mat.use_nodes=True;nodes=mat.node_tree.nodes;tex=nodes.new('ShaderNodeTexImage');tex.image=img;tex.interpolation='Linear';bsdf=nodes.get('Principled BSDF');bsdf.inputs['Roughness'].default_value=.88;mat.node_tree.links.new(tex.outputs['Color'],bsdf.inputs['Base Color'])
+mat=bpy.data.materials.new('Shared atlas');mat.use_nodes=True;nodes=mat.node_tree.nodes;tex=nodes.new('ShaderNodeTexImage');tex.image=img;tex.interpolation='Closest';bsdf=nodes.get('Principled BSDF');bsdf.inputs['Roughness'].default_value=.88;mat.node_tree.links.new(tex.outputs['Color'],bsdf.inputs['Base Color'])
 class Mesh:
  def __init__(self):self.v=[];self.f=[];self.c=[]
  def face(self,points,cell):

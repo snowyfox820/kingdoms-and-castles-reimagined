@@ -1,9 +1,9 @@
 import * as T from 'three';
-import {CameraView} from './camera.js?v=021c';
-import {SIZE,footprint,TYPES,buildingAt} from './world.js?v=021c';
-import {building,box,material,setInspectionMaterial,metadata} from './model-library.js?v=021c';
+import {CameraView} from './camera.js?v=021d';
+import {SIZE,footprint,TYPES,buildingAt} from './world.js?v=021d';
+import {building,box,material,setInspectionMaterial,metadata} from './model-library.js?v=021d';
 const terrainGeo=new T.BoxGeometry(1,.24,1),terrainMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:1}),waterGeo=new T.PlaneGeometry(170,170),cube=new T.BoxGeometry(1,1,1);
-const waterMat=new T.ShaderMaterial({uniforms:{time:{value:0}},vertexShader:'varying vec2 p; void main(){vec4 v=modelMatrix*vec4(position,1.0);p=v.xz;gl_Position=projectionMatrix*viewMatrix*v;}',fragmentShader:'varying vec2 p;uniform float time;void main(){float wave=sin(p.x*2.1+p.y*.8+time*.4)*sin(p.y*1.7-time*.35);float glint=smoothstep(.91,1.0,wave)*.12;vec3 c=mix(vec3(.13,.43,.62),vec3(.20,.57,.72),.5+.12*wave);gl_FragColor=vec4(c+glint,1.0);}'});
+const waterMat=new T.ShaderMaterial({uniforms:{time:{value:0}},vertexShader:'varying vec2 p; void main(){vec4 v=modelMatrix*vec4(position,1.0);p=v.xz;gl_Position=projectionMatrix*viewMatrix*v;}',fragmentShader:'varying vec2 p;uniform float time;void main(){float wave=sin(p.x*2.1+p.y*.8+time*.4)*sin(p.y*1.7-time*.35);float band=step(.3,wave)*.07;vec3 c=vec3(.17,.50,.67)+band;gl_FragColor=vec4(c,1.0);}'});
 const actorColors=[new T.Color('#647c91'),new T.Color('#a76548')],white=new T.Color('#ffffff');
 export class View extends CameraView{
  constructor(canvas,inspect=false){super();this.canvas=canvas;this.inspect=inspect;this.scene=new T.Scene();this.scene.background=new T.Color('#82b7cf');this.renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.0;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.camera=new T.OrthographicCamera();this.target=new T.Vector3(inspect?0:24,0,inspect?0:24);this.yaw=inspect?.66:.72;this.pitch=inspect?.55:.72;this.zoom=inspect?1.55:11.5;this.zoomTarget=this.zoom;
