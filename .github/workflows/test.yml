@@ -35,9 +35,11 @@ jobs:
       - run: npm install --ignore-scripts
       - run: npm run assets:export
       - name: Install Blender from Ubuntu package repository
-        run: sudo apt-get update -qq && sudo apt-get install -y blender
+        run: sudo apt-get update -qq && sudo apt-get install -y blender python3-numpy
       - name: Build editable architecture scene and actual CPU render
-        run: blender --background --factory-startup --threads 2 --python tools/blender_export.py
+        run: blender --background --factory-startup --threads 2 --python-exit-code 1 --python tools/blender_export.py
+      - name: Verify complete Blender output
+        run: test -s assets/architecture.blend && test -s assets/architecture.glb && test -s docs/evidence/blender-catalogue-v020.png
       - uses: actions/upload-artifact@v4
         with:
           name: original-blender-architecture
