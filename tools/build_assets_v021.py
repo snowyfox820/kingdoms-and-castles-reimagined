@@ -71,8 +71,12 @@ class Model:
   return self.root
  def base(self,w,d):
   g=self.part('foundation');g.box(0,0,.025,w,d,.05,4);g.box(0,0,.055,w-.035,d-.035,.025,3)
-def roof(m,x,y,z,w,d,h,angle=0,cell=2):
+def roof(m,x,y,z,w,d,h,angle=0,cell=2,enclosed=False):
  g=m.part('roof');th=.035
+ if enclosed:
+  wall=m.part('structure')
+  for side in [-1,1]:
+   wall.prism([(-w/2+.035,0),(0,h-.025),(w/2-.035,0)],.035,0,x=x-side*d/2*math.sin(angle),y=y+side*d/2*math.cos(angle),z=z,angle=angle)
  for s in [-1,1]:
   profile=[(0,h),(s*w/2,0),(s*w/2,-th),(0,h-th)]
   g.prism(profile,d,cell,x,y,z,angle)
@@ -160,22 +164,25 @@ def tower(m,x,y,w,h):
   for s in [-1,1]:g.box(x,y+s*(w/2+.006),z,.045,.015,.15,5)
  parapet(m,x,y,h,w,d=w)
 def residence(kind,variant=0):
- m=Model(kind);m.base(.86,.86)if kind=='hovel'else m.base(2.8 if kind=='manor'else 1.85,1.75)
+ m=Model(kind);m.base(.86,.86)if kind=='hovel'else None
+ if kind!='hovel':
+  m.part('foundation').box(0,0,.012,2.8 if kind=='manor'else 1.85,1.75,.024,9)
+  m.part('foundation').box(0,0,.045,2.4 if kind=='manor'else 1.30,1.32 if kind=='manor'else 1.18,.06,3)
  if kind=='hovel':
-  room(m,.72,.66,.30);roof(m,0,0,.38,.84,.82,.25);chimney(m,.2,.15,.43,.18);log(m,.28,-.3,.08,.16);barrel(m,-.32,-.27,.09)
+  room(m,.72,.66,.30);roof(m,0,0,.38,.84,.82,.25,enclosed=True);chimney(m,.2,.15,.43,.18);log(m,.28,-.3,.08,.16);barrel(m,-.32,-.27,.09)
  elif kind.startswith('house')or 'cottage'in kind:
-  room(m,1.22,1.1,.40);roof(m,0,0,.49,1.35,1.3,.48)
+  room(m,1.22,1.1,.40);roof(m,0,0,.49,1.35,1.3,.48,enclosed=True)
   if variant==0:shelter(m,0,-.72,.44,.35,.34)
   elif variant==1:
-   room(m,.46,.42,.28,x=-.36,y=-.64);roof(m,-.36,-.64,.37,.57,.58,.22,math.pi/2)
+   room(m,.46,.42,.28,x=-.36,y=-.64);roof(m,-.36,-.64,.37,.57,.58,.22,math.pi/2,enclosed=True)
   else:
-   room(m,.44,.65,.30,x=.55,y=-.35);roof(m,.55,-.35,.39,.55,.78,.23)
+   room(m,.44,.65,.30,x=.55,y=-.35);roof(m,.55,-.35,.39,.55,.78,.23,enclosed=True)
   chimney(m,.36,.25,.69,.29);g=m.part('detail');g.box(.45,-.78,.08,.44,.2,.08,9)
   for i in range(4):g.lump(.29+i*.1,-.78,.14,.05,.06,.06,7,i)
   barrel(m,-.7,.3);log(m,.64,.52,.09,.25)
  else:
-  room(m,2.32,1.26,.33,cell=3);room(m,2.5,1.42,.34,base=.42,upper=True);roof(m,0,0,.79,1.55,2.67,.60,math.pi/2)
-  room(m,.64,.42,.58,x=-.62,y=-.75);roof(m,-.62,-.75,.69,.78,.65,.33)
+  room(m,2.32,1.26,.33,cell=3);room(m,2.5,1.42,.34,base=.42,upper=True);roof(m,0,0,.79,1.55,2.67,.60,math.pi/2,enclosed=True)
+  room(m,.64,.42,.58,x=-.62,y=-.75);roof(m,-.62,-.75,.69,.78,.65,.33,enclosed=True)
   g=m.part('structure')
   for x in [-1,-.5,0,.5,1]:
    for s in [-1,1]:g.beam((x,s*.59,.33),(x,s*.73,.43),.026,1,4)
@@ -193,10 +200,10 @@ def keep_model(name,variant=0):
  for x in [-1.13,1.13]:
   for y in [-1.13,1.13]:tower(m,x,y,.49,1.65 if variant==0 else(1.72 if x<0 else 1.94))
  if variant==0:
-  room(m,1.22,1.52,1.24,base=.08,cell=3);roof(m,0,.05,1.35,1.38,1.65,.59)
+  room(m,1.22,1.52,1.24,base=.08,cell=3);roof(m,0,.05,1.35,1.38,1.65,.59,enclosed=True)
  else:
-  room(m,1.04,1.25,1.17,x=-.22,y=.33,cell=3);roof(m,-.22,.33,1.3,1.20,1.4,.5)
-  tower(m,.65,.5,.61,2.18);roof(m,.65,.5,2.24,.75,.75,.33)
+  room(m,1.04,1.25,1.17,x=-.22,y=.33,cell=3);roof(m,-.22,.33,1.3,1.20,1.4,.5,enclosed=True)
+  tower(m,.65,.5,.61,2.18);roof(m,.65,.5,2.24,.75,.75,.33,enclosed=True)
  for s in [-1,1]:
   for y in [-.65,.15,.85]:g.box(s*1.31,y,.52,.08,.12,.94,10)
  details=m.part('detail');details.beam((.65,.5,2.4),(.65,.5,2.78),.012,1,6);details.prism([(0,0),(.25,-.025),(.23,-.14),(0,-.12)],.015,25,x=.65,y=.5,z=2.74)
@@ -430,9 +437,14 @@ for kind,root in roots.items():
  bpy.context.view_layer.objects.active=root
  bpy.ops.export_scene.gltf(filepath=os.path.join(OUT,kind+'.glb'),export_format='GLB',use_selection=True,export_yup=True,export_cameras=False,export_lights=False,export_extras=True)
  metadata[kind]['bytes']=os.path.getsize(os.path.join(OUT,kind+'.glb'))
+bpy.ops.object.select_all(action='DESELECT')
+for root in roots.values():
+ root.select_set(True)
+ for o in root.children:o.select_set(True)
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT,'catalogue.glb'),export_format='GLB',use_selection=True,export_yup=True,export_cameras=False,export_lights=False)
 with open(os.path.join(OUT,'metadata.json'),'w')as f:json.dump({'version':'0.2.1','assets':metadata,'canonical':{'cottage':'prototype 2, offset perpendicular porch','keep':'prototype 2, offset fortified residence'},'atlas':[512,512],'generator_sha256':__import__('hashlib').sha256(open(__file__,'rb').read()).hexdigest()},f,indent=2)
 # Retain all models/prototypes in one editable named scene, and actual render cameras.
-scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=12;scene.cycles.device='CPU';scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.55,.66,.75,1);scene.world.node_tree.nodes['Background'].inputs[1].default_value=.55
+scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=12;scene.cycles.use_denoising=True;scene.cycles.device='CPU';scene.world.use_nodes=True;scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.55,.66,.75,1);scene.world.node_tree.nodes['Background'].inputs[1].default_value=.55
 scene.view_settings.view_transform='Standard';scene.view_settings.look='None'
 bpy.ops.object.light_add(type='AREA',location=(-3,-4,8));light=bpy.context.object;light.data.energy=900;light.data.size=5
 bpy.ops.object.camera_add(location=(4,-6,4));camera=bpy.context.object;camera.data.type='ORTHO';scene.camera=camera
@@ -467,7 +479,7 @@ roots['citizen'].location.x=0
 for o in scale_copies:bpy.data.objects.remove(o,do_unlink=True)
 for i,name in enumerate(['prototype_cottage_1','prototype_cottage_2','prototype_cottage_3','prototype_keep_1','prototype_keep_2']):
  isolate([name]);h=metadata[name]['bounds']['max'][2]
- for j,yaw in enumerate([0,math.pi,math.pi/2,-math.pi/2,-.65]):render(os.path.join(PREVIEW,name+'-'+str(j)+'.png'),(0,0,h*.45),3.5 if 'keep'in name else 2.4,yaw,size=400)
+ for j,yaw in enumerate([0,math.pi,math.pi/2,-math.pi/2,-.65]):render(os.path.join(PREVIEW,name+'-'+str(j)+'.png'),(0,0,h*.45),4.8 if 'keep'in name else 2.4,yaw,size=400)
 # Full catalogue from four rotations; repeated renders allow geometry and silhouette review.
 for i,name in enumerate(CATALOG):roots[name].location=(i%6*4,i//6*4,0)
 isolate(list(CATALOG))
