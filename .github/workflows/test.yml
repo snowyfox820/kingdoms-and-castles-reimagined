@@ -1,0 +1,27 @@
+name: Regression and browser evidence
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Serve and test browser
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/kingdoms-http.log 2>&1 &
+          npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: foundation-browser-evidence
+          path: test-results

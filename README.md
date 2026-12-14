@@ -4,7 +4,7 @@ An independent medieval city-builder foundation with original source and procedu
 
 ## Run
 
-Serve this directory over HTTP, for example `python3 -m http.server 8080`, then open http://localhost:8080. No build step or package installation. WebGL2 and an internet connection for the pinned Three.js module from jsDelivr are currently required. CDN dependency should be vendored before an offline release.
+Serve this directory over HTTP, for example `python3 -m http.server 8080`, then open http://localhost:8080. No build step or package installation for gameplay. CI tests use Node.js and Playwright. WebGL2 and an internet connection for the pinned Three.js module from jsDelivr are currently required. CDN dependency should be vendored before an offline release.
 
 - Game: `index.html`
 - Asset studio: `?inspect=house` (model selector includes every implemented structure)
