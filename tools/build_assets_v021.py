@@ -237,10 +237,13 @@ def tree(name,seed=0,conifer=False):
 
 def functional(kind):
  m=Model(kind);g=m.part('structure');d=m.part('detail')
- if kind=='road':
-  # Connectivity masks are composed at runtime; a shared worn-earth surface.
-  m.part('foundation').prism([(-.47,0),(.47,0),(.5,.008),(-.49,.008)],.98,9,z=.005)
-  d.box(0,0,.015,.38,.96,.008,26);return m
+ if kind.startswith('road'):
+  mask=int(kind.split('_')[1])if '_'in kind else 0
+  m.part('foundation').box(0,0,.008,.98,.98,.016,9)
+  d.box(0,0,.017,.48,.48,.006,26)
+  for dx,dy,bit in [(-1,0,1),(1,0,2),(0,-1,4),(0,1,8)]:
+   if mask&bit:d.box(dx*.31,dy*.31,.017,.40 if dx else .48,.40 if dy else .48,.006,26)
+  return m
  if kind=='well':
   m.base(.82,.82)
   for i in range(12):
@@ -420,7 +423,8 @@ roots={}
 for kind in CATALOG:
  model=residence(kind,1)if kind in ['hovel','house','manor']else keep_model(kind,1)if kind=='keep'else functional(kind)
  roots[kind]=model.finish()
-for i in range(16):roots['wall_'+str(i)]=functional('wall_'+str(i)).finish()
+for i in range(16):
+ for family in ['wall','road']:roots[family+'_'+str(i)]=functional(family+'_'+str(i)).finish()
 for i in range(3):
  for conifer in [False,True]:
   name=('conifer_'if conifer else 'broadleaf_')+str(i);roots[name]=tree(name,i+3,conifer).finish()

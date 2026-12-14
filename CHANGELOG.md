@@ -40,3 +40,17 @@ This is a visual sandbox. Citizens, construction labour, replenishable resources
 - Citizens/cargo now use four pooled instanced mesh batches; shared water geometry avoids rebuild allocation.
 - Editable original architecture .blend, GLB and actual Blender CPU catalogue render included.
 - Release documentation distinguishes observed tests, partial visuals, storage limits and deferred combat/disasters.
+
+## 0.2.1 — visual, technical and UX reconstruction
+
+- Architecture now originates in Blender Python and is loaded from exported GLB meshes in both game and Asset Studio. One shared 512px atlas; actual model thumbnails, editable scene, geometry/UV/footprint metadata and preview renders.
+- Three cottage and two keep prototypes reviewed; two geometric refinement passes corrected gables, foundations, structural framing, tower crowns and preview cameras.
+- All 24 original types receive independent compositions. Existing footprints and all v0.2.0 save fields are preserved. Citizen height is now ~0.21 world units.
+- Compact HUD, contextual inspectors, dismissible tutorial and settings-contained diagnostics replace the permanent website-style panels.
+- Coherent greens/forest regions, six Blender tree variants, deposits, stumps/saplings, rich blue water and coastal shallows.
+- Staged mesh visibility retains worker-driven construction; supported wall masks/stacking and road masks connect adjacent structures.
+- Dirty chunk rendering, interpolated pooled citizens, indexed occupancy/reservations and heap-based routes. Graphics presets and a non-oscillating Auto downgrade mode.
+- Free manual tree marking/harvesting provides a tested physical recovery path from zero wood, without injecting universal inventory resources.
+- Asset Studio gains angles, wireframe/silhouette/greyscale, comparisons, scale references, bounds and mesh/file metrics.
+- Synthetic village/town/fortress demonstrations and fixed-size benchmark fixtures are explicitly labelled.
+- 22 local simulation/migration/recovery checks pass; generated-asset validation and browser/benchmark release checks run in CI. See docs/v021 for final verified status and remaining limits.

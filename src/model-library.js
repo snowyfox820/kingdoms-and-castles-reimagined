@@ -3,13 +3,13 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 export {box,material} from './assets.js'; // Simple editor/terrain overlays; architecture originates in Blender.
 const models=new Map();export let metadata=null;
 export async function loadModels(){
- const started=performance.now();const [gltf,meta]=await Promise.all([new GLTFLoader().loadAsync(new URL('../assets/v021/catalogue.glb',import.meta.url).href),fetch(new URL('../assets/v021/metadata.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Asset metadata unavailable');return r.json();})]);
+ const started=performance.now();const [gltf,meta]=await Promise.all([new GLTFLoader().loadAsync(new URL('../assets/v021/catalogue.glb?v=021b',import.meta.url).href),fetch(new URL('../assets/v021/metadata.json?v=021b',import.meta.url)).then(r=>{if(!r.ok)throw Error('Asset metadata unavailable');return r.json();})]);
  metadata=meta;
  for(const name of Object.keys(meta.assets)){const root=gltf.scene.getObjectByName(name);if(!root)throw Error(`Missing exported asset: ${name}`);root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material.roughness=.9;o.material.metalness=0;if(o.name.includes('__sails')){o.geometry=o.geometry.clone();o.geometry.translate(0,-.91,.49);o.position.set(0,.91,-.49);}}});models.set(name,root);}
  metadata.loadMs=performance.now()-started;return metadata;
 }
 export function building(type,state={}){
- const key=type==='wall'&&state.mask!==undefined?'wall_'+state.mask:type,template=models.get(key)||models.get(type);if(!template)throw Error(`Unloaded Blender asset ${key}`);
+ const key=['wall','road'].includes(type)&&state.mask!==undefined?type+'_'+state.mask:type,template=models.get(key)||models.get(type);if(!template)throw Error(`Unloaded Blender asset ${key}`);
  const root=template.clone(true);root.position.set(0,0,0);root.rotation.set(0,0,0);root.scale.set(1,1,1);
  const stage=state.stage??4;
  for(const mesh of [...root.children]){const part=mesh.name.split('__')[1]||'detail';let visible=part==='foundation'||stage>=({structure:1,roof:2,detail:3,parapet:3,sails:3,crop:3,fruit:3,boat:3}[part]??3);
