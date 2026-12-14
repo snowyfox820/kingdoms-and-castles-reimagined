@@ -22,8 +22,8 @@
           2.7799999713897705
         ]
       },
-      "triangles": 3456,
-      "vertices": 6900,
+      "triangles": 3488,
+      "vertices": 6972,
       "materials": 1,
       "parts": [
         "keep__detail",
@@ -34,7 +34,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 328620
+      "bytes": 331116
     },
     "hovel": {
       "footprint": [
@@ -57,8 +57,8 @@
           0.6596506237983704
         ]
       },
-      "triangles": 1288,
-      "vertices": 2532,
+      "triangles": 1304,
+      "vertices": 2568,
       "materials": 1,
       "parts": [
         "hovel__detail",
@@ -68,7 +68,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 175048
+      "bytes": 176296
     },
     "house": {
       "footprint": [
@@ -91,8 +91,8 @@
           0.9996505975723267
         ]
       },
-      "triangles": 2860,
-      "vertices": 5648,
+      "triangles": 2892,
+      "vertices": 5720,
       "materials": 1,
       "parts": [
         "house__detail",
@@ -102,7 +102,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 284164
+      "bytes": 286664
     },
     "manor": {
       "footprint": [
@@ -125,8 +125,8 @@
           1.419650673866272
         ]
       },
-      "triangles": 3888,
-      "vertices": 7756,
+      "triangles": 3920,
+      "vertices": 7828,
       "materials": 1,
       "parts": [
         "manor__detail",
@@ -136,7 +136,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 357784
+      "bytes": 360284
     },
     "road": {
       "footprint": [
@@ -1712,8 +1712,8 @@
           0.9996505975723267
         ]
       },
-      "triangles": 2092,
-      "vertices": 4112,
+      "triangles": 2108,
+      "vertices": 4148,
       "materials": 1,
       "parts": [
         "prototype_cottage_1__detail",
@@ -1723,7 +1723,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 230532
+      "bytes": 231780
     },
     "prototype_cottage_2": {
       "footprint": [
@@ -1746,8 +1746,8 @@
           0.9996505975723267
         ]
       },
-      "triangles": 2860,
-      "vertices": 5648,
+      "triangles": 2892,
+      "vertices": 5720,
       "materials": 1,
       "parts": [
         "prototype_cottage_2__detail",
@@ -1757,7 +1757,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 284292
+      "bytes": 286788
     },
     "prototype_cottage_3": {
       "footprint": [
@@ -1780,8 +1780,8 @@
           0.9996505975723267
         ]
       },
-      "triangles": 2860,
-      "vertices": 5648,
+      "triangles": 2892,
+      "vertices": 5720,
       "materials": 1,
       "parts": [
         "prototype_cottage_3__detail",
@@ -1791,7 +1791,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 284292
+      "bytes": 286788
     },
     "prototype_keep_1": {
       "footprint": [
@@ -1814,8 +1814,8 @@
           2.7799999713897705
         ]
       },
-      "triangles": 2956,
-      "vertices": 5904,
+      "triangles": 2972,
+      "vertices": 5940,
       "materials": 1,
       "parts": [
         "prototype_keep_1__detail",
@@ -1826,7 +1826,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 293860
+      "bytes": 295108
     },
     "prototype_keep_2": {
       "footprint": [
@@ -1849,8 +1849,8 @@
           2.7799999713897705
         ]
       },
-      "triangles": 3456,
-      "vertices": 6900,
+      "triangles": 3488,
+      "vertices": 6972,
       "materials": 1,
       "parts": [
         "prototype_keep_2__detail",
@@ -1861,7 +1861,7 @@
       ],
       "origin": "ground",
       "forward": "-Z in runtime",
-      "bytes": 328752
+      "bytes": 331248
     },
     "citizen": {
       "footprint": [
@@ -1903,5 +1903,5 @@
     512,
     512
   ],
-  "generator_sha256": "7baaf15017c9177f2d6c58b3c3416eed8736bb048a35e2096bb1e9781e2d58cf"
+  "generator_sha256": "2c072e79ae288780e0df40d603a76dba4be0ad646f96cd6b729812a8f7f477c6"
 }
