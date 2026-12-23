@@ -18,7 +18,6 @@ const QUARRY_PHASES = Object.freeze([
   {name:'Remove scaffolding',end:1,materialFraction:1},
 ]);
 const ROAD_PHASES = Object.freeze([
-  {name:'Prepare path',end:.4,materialFraction:0},
   {name:'Lay road surface',end:1,materialFraction:1},
 ]);
 const FIELD_PHASES = Object.freeze([
