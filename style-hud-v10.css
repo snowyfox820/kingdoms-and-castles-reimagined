@@ -68,7 +68,7 @@
 #season-wheel .autumn{bottom:16px;left:23px}.season-letter.winter{left:16px;top:22px}
 #season-wheel .season-needle{position:absolute;left:calc(50% - 3px);top:50%;
  width:6px;height:37px;border-radius:4px;background:#fff0bf;transform-origin:50% 0;
- transform:rotate(calc(-135deg + var(--season-index,0)*90deg));border:1px solid #51371f;
+ transform:rotate(var(--season-angle,-135deg));border:1px solid #51371f;
  transition:transform .6s ease;box-shadow:0 1px 3px #0006}
 #season-wheel .season-hub{position:absolute;top:calc(50% - 7px);left:calc(50% - 7px);
  width:14px;height:14px;border-radius:50%;background:#c19b60;border:3px solid #6d4a27}
