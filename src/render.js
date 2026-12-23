@@ -1,7 +1,7 @@
 import * as T from 'three';
-import {CameraView} from './camera.js?v=021e';
-import {SIZE,footprint,TYPES,buildingAt} from './world.js?v=021e';
-import {building,box,material,setInspectionMaterial,metadata} from './model-library.js?v=021e';
+import {CameraView} from './camera.js?v=023a';
+import {SIZE,footprint,TYPES,buildingAt} from './world.js?v=023a';
+import {building,box,material,setInspectionMaterial,metadata} from './model-library.js?v=023a';
 import {constructionState} from './construction.js';
 import {quarryVisual} from './quarry-visual.js';
 const terrainGeo=new T.BoxGeometry(1,.24,1),terrainMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:1}),waterGeo=new T.PlaneGeometry(170,170),cube=new T.BoxGeometry(1,1,1);
