@@ -50,8 +50,9 @@ async function loadCustomModels(){
       const center=new T.Vector3();box.getCenter(center);
       scene.scale.multiplyScalar(scale);
       scene.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
-      const root=new T.Group();root.name=name;root.add(scene);root.userData.custom=true;
-      models.set(name,root);loaded[name]=true;
+      const root=new T.Group();root.name=name;root.add(scene);root.userData.custom=true;root.userData.sourceFootprint=footprint;
+      if(name==='granary')models.set('_new_granary',root);
+   models.set(name,root);loaded[name]=true;
     }catch(error){console.warn('Custom asset skipped:',name,error);}
   }
   metadata.customAssets=loaded;
@@ -76,13 +77,15 @@ export async function loadModels(){
      }
    });
    models.set(name,root);
+   if(name==='granary')models.set('_legacy_granary',root);
  }
  await loadCustomModels();
  metadata.loadMs=performance.now()-started;
  return metadata;
 }
 export function building(type,state={}){
- let key=roadKinds.has(type)&&state.mask!==undefined?type+'_'+state.mask:type;
+ let key=type==='large_granary'?(models.has('large_granary')?'large_granary':'_legacy_granary'):
+   roadKinds.has(type)&&state.mask!==undefined?type+'_'+state.mask:type;
  let rotation=0;
  if(roadKinds.has(type)&&state.mask!==undefined){
    const p=roadPiece(state.mask),candidate=type+'_'+p.kind;
@@ -92,6 +95,7 @@ export function building(type,state={}){
  const template=models.get(key)||models.get(type)||models.get('road');
  if(!template)throw Error('Unloaded Blender asset '+key);
  const root=template.clone(true);
+ if(type==='large_granary'&&!root.userData.sourceFootprint)root.userData.sourceFootprint=[2,2];
  root.position.set(0,0,0);root.rotation.set(0,0,0);
  root.scale.set(1,1,1);
  root.userData.roadRotation=rotation;
