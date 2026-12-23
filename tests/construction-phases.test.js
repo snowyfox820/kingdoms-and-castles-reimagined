@@ -80,3 +80,36 @@ test('construction does not advance without arriving builders',()=>{
  assert(site.progress>0,'builders never resumed after returning');
  assert(Object.values(conservation(w)).every(n=>Math.abs(n)<1e-6));
 });
+
+
+test('mining does not deplete stone or store output inside the quarry',()=>{
+ const w=createWorld(1426);
+ let quarrySite=null;
+ for(const tile of w.tiles.filter(t=>t.rock&&t.tone>.5)){
+  for(const [dx,dz] of [[0,1],[1,0],[0,-1],[-1,0]]){
+   if(!validate(w,'quarry',tile.x+dx,tile.z+dz)){
+    quarrySite={x:tile.x+dx,z:tile.z+dz};break;
+   }
+  }
+  if(quarrySite)break;
+ }
+ assert(quarrySite,'No accessible rock');
+ assert.equal(place(w,'quarry',quarrySite.x,quarrySite.z),'');
+ const quarry=w.buildings.at(-1);
+ quarry.complete=true;quarry.progress=60;
+ const stone=w.tiles[quarry.stoneTile],originalDeposit=stone.deposit;
+ const site=w.tiles.find(t=>t.land&&!t.forest&&!t.rock
+   &&Math.abs(t.x-24)<=5&&Math.abs(t.z-24)<=5
+   &&!validate(w,'stockpile',t.x,t.z));
+ assert(site,'No stockpile plot');
+ assert.equal(place(w,'stockpile',site.x,site.z),'');
+ const stockpile=w.buildings.at(-1);
+ stockpile.complete=true;stockpile.progress=60;
+ w.revision++;
+ for(let i=0;i<3000;i++)step(w);
+ assert(w.ledger.produced.stone>0,'Quarry produced no stone');
+ assert(stockpile.inv.stone>0,'Worker did not deliver stone to stockpile');
+ assert.equal(quarry.inv.stone,0,'Quarry has forbidden internal stone storage');
+ assert.equal(stone.deposit,originalDeposit,'Deposit was depleted');
+ assert(Object.values(conservation(w)).every(n=>Math.abs(n)<1e-6));
+});
