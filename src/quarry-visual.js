@@ -5,15 +5,16 @@ import {box} from './model-library.js';
 // this in the model library; the independent construction progression remains.
 const SOIL='#927e63',DIRT='#aa9876',WOOD='#795333',WOOD_LIGHT='#a37c4e';
 const STONE='#899299',STONE_LIGHT='#aeb4b4',DARK='#252a2c';
+const debrisGeometry=new T.IcosahedronGeometry(.055,0);
+const debrisMaterials=[STONE_LIGHT,STONE,STONE].map(color=>new T.MeshStandardMaterial({color,roughness:1,flatShading:true}));
 const b=(g,x,y,z,w,h,d,color)=>box(g,x,y,z,w,h,d,color);
 function timber(g,x,y,z,w,h,d){return b(g,x,y,z,w,h,d,WOOD);}
 function looseRock(g,x,z,n){
-  const shape=new T.IcosahedronGeometry(.055,0);
   for(let i=0;i<n;i++){
     const t=i*2.39996322,r=.13+.09*(i%5)/5;
-    const m=new T.Mesh(shape,new T.MeshStandardMaterial({color:i%3?STONE:STONE_LIGHT,roughness:1,flatShading:true}));
+    const m=new T.Mesh(debrisGeometry,debrisMaterials[i%3]);
     m.position.set(x+Math.cos(t)*r,.03,z+Math.sin(t)*r);m.scale.set(1.4,.52,1);
-    m.castShadow=m.receiveShadow=true;m.userData.ownedGeometry=true;m.userData.ownedMaterial=true;g.add(m);
+    m.castShadow=m.receiveShadow=true;g.add(m);
   }
 }
 function entrance(g){
