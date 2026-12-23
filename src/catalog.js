@@ -6,6 +6,8 @@ export const TYPES={
  house:type('Timber Cottage','Town',[2,2],{wood:16,stone:4},{beds:8,work:60}),
  manor:type('Manor','Town',[3,2],{wood:36,stone:28,tools:2},{beds:16,work:120}),
  road:type('Dirt Road','Town',[1,1],{wood:1},{work:0}),
+ gravel_road:type('Gravel Path','Town',[1,1],{wood:1,stone:2},{work:24}),
+ stone_road:type('Stone Road','Town',[1,1],{stone:4},{work:36}),
  well:type('Well','Town',[1,1],{wood:4,stone:8},{service:'water',radius:8}),
  square:type('Town Square','Town',[2,2],{wood:4,stone:12},{service:'leisure',radius:8}),
  church:type('Church','Town',[2,3],{wood:22,stone:32},{service:'faith',radius:12}),
