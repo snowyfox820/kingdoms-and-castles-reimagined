@@ -1,14 +1,18 @@
 import * as T from 'three';
-import {CameraView} from './camera.js?v=021e';
-import {SIZE,footprint,TYPES,buildingAt} from './world.js?v=021e';
-import {building,box,material,setInspectionMaterial,metadata} from './model-library.js?v=021e';
+import {CameraView} from './camera.js?v=023a';
+import {SIZE,footprint,TYPES,buildingAt} from './world.js?v=023a';
+import {building,box,material,setInspectionMaterial,metadata} from './model-library.js?v=023a';
+import {constructionState} from './construction.js';
+import {quarryVisual} from './quarry-visual.js';
+import {roadVisual} from './road-visual.js';
+import {roadPiece} from './model-library.js?v=023a';
 const terrainGeo=new T.BoxGeometry(1,.24,1),terrainMat=new T.MeshStandardMaterial({color:'#ffffff',roughness:1}),waterGeo=new T.PlaneGeometry(170,170),cube=new T.BoxGeometry(1,1,1);
 const waterMat=new T.ShaderMaterial({uniforms:{time:{value:0}},vertexShader:'varying vec2 p; void main(){vec4 v=modelMatrix*vec4(position,1.0);p=v.xz;gl_Position=projectionMatrix*viewMatrix*v;}',fragmentShader:'uniform float time;void main(){vec3 c=vec3(.17,.50,.67)+.006*sin(time*.3);gl_FragColor=vec4(c,1.0);}'});
 const actorColors=[new T.Color('#647c91'),new T.Color('#a76548')],white=new T.Color('#ffffff');
 export class View extends CameraView{
  constructor(canvas,inspect=false){super();this.canvas=canvas;this.inspect=inspect;this.scene=new T.Scene();this.scene.background=new T.Color('#82b7cf');this.renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.0;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.camera=new T.OrthographicCamera();this.target=new T.Vector3(inspect?0:24,0,inspect?0:24);this.yaw=inspect?.66:.72;this.pitch=inspect?.55:.72;this.zoom=inspect?1.55:11.5;this.zoomTarget=this.zoom;
  this.scene.add(new T.HemisphereLight('#edf4ed','#799575',1.5));this.sun=new T.DirectionalLight('#fff3df',1.8);this.sun.position.set(inspect?-6:12,inspect?12:28,inspect?8:34);this.sun.target.position.copy(this.target);this.scene.add(this.sun,this.sun.target);this.sun.castShadow=true;Object.assign(this.sun.shadow.camera,{left:-28,right:28,top:28,bottom:-28,near:.1,far:80});this.sun.shadow.bias=-.0002;this.sun.shadow.normalBias=.015;
- this.terrain=new T.Group();this.foliage=new T.Group();this.structures=new T.Group();this.actors=new T.Group();this.animations=new T.Group();this.preview=new T.Group();this.overlays=new T.Group();this.scene.add(this.terrain,this.foliage,this.structures,this.actors,this.animations,this.preview,this.overlays);this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0);this.previous=new Map();this.animateParts=[];this.rebuilds={terrain:0,foliage:0,buildings:0};this.setQuality('High');this.bind();this.resize();window.addEventListener('resize',()=>this.resize());
+ this.terrain=new T.Group();this.foliage=new T.Group();this.structures=new T.Group();this.actors=new T.Group();this.animations=new T.Group();this.preview=new T.Group();this.overlays=new T.Group();this.scene.add(this.terrain,this.foliage,this.structures,this.actors,this.animations,this.preview,this.overlays);this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0);this.previous=new Map();this.animateParts=[];this.rockMorphs=new Map();this.rebuilds={terrain:0,foliage:0,buildings:0};this.setQuality('High');this.bind();this.resize();window.addEventListener('resize',()=>this.resize());
  }
  setQuality(q){this.quality=q;const cfg={Low:[.8,false,512],Medium:[1.25,true,1024],High:[1.5,true,2048],Auto:[1.25,true,1024]}[q]||[1.25,true,1024];this.renderer.setPixelRatio(Math.min(devicePixelRatio,cfg[0]));this.renderer.shadowMap.enabled=cfg[1];this.sun.shadow.mapSize.set(cfg[2],cfg[2]);if(this.sun.shadow.map){this.sun.shadow.map.dispose();this.sun.shadow.map=null;}this.renderer.shadowMap.needsUpdate=true;this.structureSignature=null;this.forestSignature=null;this.resize();}
  clear(group){for(const o of [...group.children]){group.remove(o);o.traverse?.(m=>{if(m.isInstancedMesh)m.dispose();if(m.userData.ownedGeometry)m.geometry?.dispose();if(m.userData.inspectionMaterial)m.userData.inspectionMaterial.dispose();if(m.userData.ownedMaterial)m.material?.dispose();});}}
@@ -19,24 +23,65 @@ export class View extends CameraView{
  const water=new T.Mesh(waterGeo,waterMat);water.rotation.x=-Math.PI/2;water.position.set(24,-.07,24);this.terrain.add(water);const shallows=w.tiles.filter(t=>!t.land&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>w.tiles[(t.z+dz)*48+t.x+dx]?.land)),shore=new T.InstancedMesh(cube,material('#62bfcc'),shallows.length);
  shallows.forEach((t,i)=>{d.position.set(t.x,-.061,t.z);d.scale.set(.99,.008,.99);d.updateMatrix();shore.setMatrixAt(i,d.matrix);});this.terrain.add(shore);this.season=Math.floor(w.tick/600)%4;this.updateFoliage(w);this.buildings(w);
  }
- updateFoliage(w){const growth=w.tiles.filter(t=>t.regrow).map(t=>(t.regrow-w.tick<600?1:0)).join('');const signature=w.terrainRevision+':'+Math.floor(w.tick/600)%4+':'+this.quality+':'+growth;if(signature===this.forestSignature)return;this.forestSignature=signature;this.terrainVersion=w.terrainRevision;this.clear(this.foliage);this.rebuilds.foliage++;const source=new T.Group();const season=Math.floor(w.tick/600)%4;
- for(const t of w.tiles){if(!t.land)continue;let g;if(t.forest){const n=Math.floor(t.tone*100)%3;g=building((t.tone>.35?'broadleaf_':'conifer_')+n);const scale=.8+t.tone*.3;g.scale.setScalar(scale);g.rotation.y=t.tone*Math.PI*2;}else if(t.regrow){g=building(t.regrow-w.tick<600?'sapling':'stump');}else if(t.rock){g=building(t.tone>.5?'stone_deposit':'iron_deposit');g.scale.setScalar(.8+t.tone*.25);}else continue;g.position.set(t.x,0,t.z);if(season>1&&t.forest)g.traverse(o=>{if(o.isMesh)o.userData.tint=season===2?'#d8ae73':'#c8d1c4';});source.add(g);if(t.marked)box(source,t.x,.015,t.z,.88,.025,.88,'#ccbd6d');}
+ updateFoliage(w){const growth=w.tiles.filter(t=>t.regrow).map(t=>(t.regrow-w.tick<600?1:0)).join('');const signature=w.terrainRevision+':'+Math.floor(w.tick/600)%4+':'+this.quality+':'+growth;if(signature===this.forestSignature)return;this.forestSignature=signature;this.terrainVersion=w.terrainRevision;this.clear(this.foliage);this.rockMorphs.clear();this.rebuilds.foliage++;const source=new T.Group();const season=Math.floor(w.tick/600)%4;
+ for(const t of w.tiles){if(!t.land)continue;let g;if(t.forest){const n=Math.floor(t.tone*100)%3;g=building((t.tone>.35?'broadleaf_':'conifer_')+n);const scale=.8+t.tone*.3;g.scale.setScalar(scale);g.rotation.y=t.tone*Math.PI*2;}else if(t.regrow){g=building(t.regrow-w.tick<600?'sapling':'stump');}else if(t.rock){g=building(t.tone>.5?'stone_deposit':'iron_deposit');g.scale.setScalar(.8+t.tone*.25);}else continue;g.position.set(t.x,0,t.z);if(t.rock&&t.tone>.5&&metadata?.customAssets?.stone_deposit){const meshes=[];g.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences&&o.morphTargetDictionary)meshes.push(o);});if(meshes.length){this.foliage.add(g);this.rockMorphs.set(t.z*48+t.x,{tile:t,meshes});continue;}}if(season>1&&t.forest)g.traverse(o=>{if(o.isMesh)o.userData.tint=season===2?'#d8ae73':'#c8d1c4';});source.add(g);if(t.marked)box(source,t.x,.015,t.z,.88,.025,.88,'#ccbd6d');}
  this.batch(source,this.foliage);
+ }
+ updateStoneExcavations(w){
+  if(!this.rockMorphs?.size)return;
+  const sites=new Map();
+  for(const b of w.buildings){
+   if(b.type!=='quarry')continue;
+   const key=b.stoneTile;
+   if(!Number.isInteger(key))continue;
+   const group=sites.get(key)||[];group.push(b);sites.set(key,group);
+  }
+  for(const[key,{tile,meshes}]of this.rockMorphs){
+   const levels={North:0,East:0,South:0,West:0};
+   for(const b of sites.get(key)||[]){
+    const phase=b.complete?null:constructionState(b);
+    // The rock stays natural until excavation work actually begins.
+    const fraction=b.complete?1:phase.index<2?0:phase.index===2?phase.phaseProgress:1;
+    let face;
+    if(b.x>tile.x)face='East';
+    else if(b.x<tile.x)face='West';
+    else if(b.z>tile.z)face='South';
+    else face='North';
+    levels[face]=Math.max(levels[face],fraction);
+   }
+   for(const mesh of meshes){
+    for(const[name,index]of Object.entries(mesh.morphTargetDictionary)){
+      const face=/Excavate_(North|East|South|West)/i.exec(name)?.[1];
+      if(face)mesh.morphTargetInfluences[index]=levels[face.charAt(0).toUpperCase()+face.slice(1).toLowerCase()];
+    }
+   }
+  }
  }
  wallMask(w,b){let mask=0;for(const[dx,dz,bit]of [[-1,0,1],[1,0,2],[0,1,4],[0,-1,8]]){const n=buildingAt(w,b.x+dx,b.z+dz);if(n&&['wall','gate','tower'].includes(n.type)&&n.complete&&(n.level||1)>=(b.level||1))mask|=bit;}return mask;}
  buildings(w){
+ this.updateStoneExcavations(w);
  const jobs=new Map(w.citizens.filter(c=>c.task?.kind==='produce').map(c=>[c.job,c.task]));this.activeJobs=jobs;
  if(this.buildingWorld!==w){this.clear(this.structures);this.clear(this.animations);this.buildingChunks=new Map();this.buildingWorld=w;}
- const chunks=new Map();for(const b of w.buildings){const def=TYPES[b.type],stage=b.complete?4:b.progress===0?0:Math.min(3,1+Math.floor(b.progress/Math.max(1,def.work)*3));const task=jobs.get(b.id),crop=Math.floor(w.tick/600)%4===3?0:task?Math.min(3,1+Math.floor((1-task.remaining/def.period)*3)):b.inv.food||b.inv.grain?4:0;
- const fills=Object.entries(b.inv).filter(([,q])=>q>0).map(([r,q])=>r+Math.min(4,Math.ceil(q/15))).join(','),key=Math.floor(b.x/12)+','+Math.floor(b.z/12);if(!chunks.has(key))chunks.set(key,[]);chunks.get(key).push({b,stage,crop,fills});}
+ const chunks=new Map();for(const b of w.buildings){const def=TYPES[b.type],phase=b.complete?null:constructionState(b),stage=b.complete?4:b.progress===0?0:['farm','orchard'].includes(b.type)&&phase.index===2?3:phase.index;const task=jobs.get(b.id),crop=Math.floor(w.tick/600)%4===3?0:task?Math.min(3,1+Math.floor((1-task.remaining/def.period)*3)):b.inv.food||b.inv.grain?4:0;
+ const fills=Object.entries(b.inv).filter(([,q])=>q>0).map(([r,q])=>r+Math.min(4,Math.ceil(q/15))).join(','),key=Math.floor(b.x/12)+','+Math.floor(b.z/12);if(!chunks.has(key))chunks.set(key,[]);chunks.get(key).push({b,stage,crop,fills,phase});}
  for(const[key,chunk]of [...this.buildingChunks])if(!chunks.has(key)){this.clear(chunk.static);this.clear(chunk.dynamic);this.structures.remove(chunk.static);this.animations.remove(chunk.dynamic);this.buildingChunks.delete(key);}
- for(const[key,parts]of chunks){const signature=w.revision+':'+this.quality+':'+parts.map(p=>`${p.b.id}/${p.stage}/${p.b.level}/${['farm','orchard'].includes(p.b.type)?p.crop:0}/${['stockpile','granary','market','windmill','bakery','blacksmith','forester','quarry','ironmine','charcoal'].includes(p.b.type)?p.fills:''}`).join(';');let chunk=this.buildingChunks.get(key);if(chunk?.signature===signature)continue;
+ for(const[key,parts]of chunks){const signature=w.revision+':'+this.quality+':'+parts.map(p=>`${p.b.id}/${p.stage}/${p.phase?.index??'done'}/${Math.floor((p.phase?.phaseProgress??1)*4)}/${p.b.level}/${['farm','orchard'].includes(p.b.type)?p.crop:0}/${['stockpile','granary','market','windmill','bakery','blacksmith','forester','quarry','ironmine','charcoal'].includes(p.b.type)?p.fills:''}`).join(';');let chunk=this.buildingChunks.get(key);if(chunk?.signature===signature)continue;
  if(!chunk){chunk={static:new T.Group(),dynamic:new T.Group(),parts:[]};this.structures.add(chunk.static);this.animations.add(chunk.dynamic);this.buildingChunks.set(key,chunk);}this.clear(chunk.static);this.clear(chunk.dynamic);chunk.parts=[];chunk.signature=signature;this.rebuilds.buildings++;const source=new T.Group();
- for(const{b,stage,crop}of parts){const cells=footprint(b.type,b.x,b.z,b.rotation),cx=cells.reduce((a,p)=>a+p[0],0)/cells.length,cz=cells.reduce((a,p)=>a+p[1],0)/cells.length,count=b.type==='wall'?(b.level||1):1;
- for(let level=0;level<count;level++){let mask;if(b.type==='wall')mask=level===count-1?this.wallMask(w,b):15;if(b.type==='road'){mask=0;for(const[dx,dz,bit]of [[-1,0,1],[1,0,2],[0,1,4],[0,-1,8]]){const n=buildingAt(w,b.x+dx,b.z+dz);if(n&&['road','gate'].includes(n.type))mask|=bit;}}
- const g=building(b.type,{stage,mask,inventory:b.inv,crop,detail:this.quality!=='Low'});g.position.set(cx,.006+level*.78,cz);g.rotation.y=b.rotation*Math.PI/2;
- for(const child of [...g.children])if(child.userData.part==='sails'||child.userData.part==='boat'){g.remove(child);const holder=new T.Group();holder.position.copy(g.position);holder.rotation.copy(g.rotation);holder.add(child);chunk.dynamic.add(holder);chunk.parts.push({id:b.id,mesh:child,kind:child.userData.part,baseY:child.position.y});if(child.userData.part==='boat'){child.position.z+=.52;child.position.y-=.19;}else child.rotation.z=this.sailPhase?.get(b.id)||0;}source.add(g);}
- if(!b.complete){const scaffold=new T.Group();const[w,h]=TYPES[b.type].size;for(const x of [-w*.4,w*.4])for(const z of [-h*.4,h*.4])box(scaffold,x,.26,z,.025,.52,.025,'#927348');box(scaffold,0,.27,-h*.4,w*.85,.025,.025,'#927348');const delivered=Object.entries(b.delivered).filter(([,n])=>n>0);delivered.slice(0,3).forEach(([r,n],i)=>box(scaffold,-.25+i*.18,.08,0,.13,Math.min(.20,.04+n*.008),.16,r==='stone'?'#a9ab99':'#9d7751'));scaffold.position.set(cx,.006,cz);source.add(scaffold);}}
+ for(const{b,stage,crop,phase}of parts){const cells=footprint(b.type,b.x,b.z,b.rotation,b.legacySize),cx=cells.reduce((a,p)=>a+p[0],0)/cells.length,cz=cells.reduce((a,p)=>a+p[1],0)/cells.length,count=b.type==='wall'?(b.level||1):1;
+ for(let level=0;level<count;level++){let mask;if(b.type==='wall')mask=level===count-1?this.wallMask(w,b):15;if(['road','gravel_road','stone_road'].includes(b.type)){mask=0;for(const[dx,dz,bit]of [[-1,0,1],[1,0,2],[0,1,4],[0,-1,8]]){const n=buildingAt(w,b.x+dx,b.z+dz);if(n&&['road','gravel_road','stone_road','gate'].includes(n.type))mask|=bit;}}
+ const useRoadFallback=['gravel_road','stone_road'].includes(b.type)&&!metadata?.customAssets?.[b.type+'_'+roadPiece(mask).kind];
+ const g=b.type==='quarry'&&(!b.complete||!metadata?.customAssets?.quarry)?quarryVisual({phase:phase?.index??5,progress:phase?.phaseProgress??1,complete:b.complete}):useRoadFallback?roadVisual(b.type,mask,(b.x*17+b.z*29)%3,stage):building(b.type,{stage,mask,inventory:b.inv,crop,detail:this.quality!=='Low'});g.position.set(cx,.006+level*.78,cz);g.rotation.y=b.rotation*Math.PI/2+(g.userData.roadRotation||0);
+// Original v0.2.1 GLBs used larger footprints for several assets. Resize
+// only their horizontal extent for new buildings; legacy saves keep theirs.
+const sourceSize=g.userData.sourceFootprint||
+ (b.type==='large_granary'?[2,2]:
+ b.type==='quarry'&&(!b.complete||!metadata?.customAssets?.quarry)?[1,1]:
+ metadata?.assets?.[b.type]?.footprint||TYPES[b.type].size);
+const desiredSize=b.legacySize||TYPES[b.type].size;
+g.scale.x*=desiredSize[0]/sourceSize[0];
+g.scale.z*=desiredSize[1]/sourceSize[1];
+ for(const child of [...g.children])if(child.userData.part==='sails'||child.userData.part==='boat'){g.remove(child);const holder=new T.Group();holder.position.copy(g.position);holder.rotation.copy(g.rotation);holder.scale.copy(g.scale);holder.add(child);chunk.dynamic.add(holder);chunk.parts.push({id:b.id,mesh:child,kind:child.userData.part,baseY:child.position.y});if(child.userData.part==='boat'){child.position.z+=.52;child.position.y-=.19;}else child.rotation.z=this.sailPhase?.get(b.id)||0;}source.add(g);}
+ if(!b.complete&&b.progress>0&&b.type!=='quarry'){const scaffold=new T.Group();const[w,h]=TYPES[b.type].size;for(const x of [-w*.4,w*.4])for(const z of [-h*.4,h*.4])box(scaffold,x,.26,z,.025,.52,.025,'#927348');box(scaffold,0,.27,-h*.4,w*.85,.025,.025,'#927348');const delivered=Object.entries(b.delivered).filter(([,n])=>n>0);delivered.slice(0,3).forEach(([r,n],i)=>box(scaffold,-.25+i*.18,.08,0,.13,Math.min(.20,.04+n*.008),.16,r==='stone'?'#a9ab99':'#9d7751'));scaffold.position.set(cx,.006,cz);source.add(scaffold);}}
  this.batch(source,chunk.static,false);}
  this.animateParts=[...this.buildingChunks.values()].flatMap(c=>c.parts);
  }
