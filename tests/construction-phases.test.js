@@ -52,3 +52,31 @@ test('new quarry requires immediately adjacent permanent stone',()=>{
  assert.equal(rock.deposit,initial,'stone must not deplete');
  assert(Object.values(conservation(w)).every(n=>Math.abs(n)<1e-6));
 });
+
+
+test('roads upgrade in place and still connect to pathfinding',()=>{
+ const w=createWorld();
+ assert.equal(place(w,'road',20,20),'');
+ for(let i=0;i<700;i++)step(w);
+ assert.equal(w.buildings.filter(b=>b.x===20&&b.z===20).length,1);
+ assert.equal(place(w,'gravel_road',20,20),'');
+ assert.equal(w.buildings.filter(b=>b.x===20&&b.z===20).length,1);
+ assert.equal(w.buildings.find(b=>b.x===20&&b.z===20)?.type,'gravel_road');
+ for(let i=0;i<1200;i++)step(w);
+ assert.equal(place(w,'stone_road',20,20),'');
+ assert.equal(w.buildings.filter(b=>b.x===20&&b.z===20).length,1);
+ assert.equal(w.buildings.find(b=>b.x===20&&b.z===20)?.type,'stone_road');
+ assert(Object.values(conservation(w)).every(n=>Math.abs(n)<1e-6));
+});
+test('construction does not advance without arriving builders',()=>{
+ const w=createWorld();
+ assert.equal(place(w,'hovel',20,20),'');
+ const site=w.buildings.at(-1),citizens=w.citizens;
+ w.citizens=[];
+ for(let i=0;i<100;i++)step(w);
+ assert.equal(site.progress,0,'construction advanced without workers');
+ w.citizens=citizens;
+ for(let i=0;i<800;i++)step(w);
+ assert(site.progress>0,'builders never resumed after returning');
+ assert(Object.values(conservation(w)).every(n=>Math.abs(n)<1e-6));
+});
