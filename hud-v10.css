@@ -1,0 +1,124 @@
+/* Applied after the playable v0.2.1 HUD stylesheet.
+   Style adaptation of the supplied Medieval HUD v10: parchment, timber and
+   an illustrated season wheel. All game controls retain their existing IDs. */
+:root{
+ --panel:linear-gradient(130deg,#64492fef,#38291cee 62%,#573d27f5);
+ --line:#b89963bb;--gold:#e5c67e;--paper:#eedbb0;
+ font-family:Georgia,'Times New Roman',serif;
+ color:#f7e6c7;
+}
+body{background:#173b3e}
+button,select{transition:background .14s ease,border-color .14s ease}
+#resources,#time,footer,#alerts,#intro,#tutorial,dialog,#inspect-panel{
+ background:repeating-linear-gradient(2deg,#fff1 0 1px,transparent 1px 12px),
+ linear-gradient(120deg,#61472fef,#342519f5 75%,#4e3423ed);
+ border:2px solid #a98a5b;
+ box-shadow:inset 0 0 0 2px #2b1e15,0 5px 17px #0008;
+}
+#resources{
+ top:auto;bottom:19px;left:119px;max-width:410px;
+ gap:2px 3px;display:flex;align-content:center;justify-content:flex-start;
+ border-radius:6px;min-height:94px;padding:8px 11px;
+}
+#resources span{padding:2px 5px;min-height:21px;gap:4px}
+#resources b{font:bold 14px Georgia,serif}
+#resources .resource-icon{color:#d9ad5e;font-size:16px}
+#resources .resource-name{color:#e4d1a4;font:11px Georgia,serif}
+#time{background:linear-gradient(115deg,#56402b,#312317);right:14px;top:14px;height:48px}
+#date{
+ position:fixed;left:15px;top:13px;z-index:9;
+ padding:8px 18px!important;min-width:155px;text-align:center;
+ font:bold 17px Georgia,serif!important;letter-spacing:.05em;
+ color:#47331c;background:linear-gradient(110deg,#ceb17b,#f4e3ba 25%,#e2c697 75%,#b99b65);
+ border:2px solid #806339;border-radius:4px;
+ box-shadow:inset 0 0 0 2px #f2dfad,0 4px 9px #0006;
+}
+#speeds button{font:bold 12px Georgia,serif;border-color:transparent}
+#speeds button.selected{background:#8a6a3c!important}
+#settings{color:#efdbac}
+#season-hud{
+ position:absolute;left:12px;bottom:15px;z-index:4;
+ width:100px;height:100px;padding:5px;border-radius:50%;
+ border:4px solid #ac8952;box-shadow:inset 0 0 0 3px #3a291b,0 4px 9px #0008;
+ background:#3e2e20;
+}
+#season-wheel{
+ width:100%;height:100%;position:relative;cursor:pointer;padding:0;
+ border-radius:50%;border:3px solid #edd297;overflow:hidden;
+ background:conic-gradient(from -45deg,#9cb26f 0deg 90deg,#dbc363 90deg 180deg,#ad8756 180deg 270deg,#8db6c4 270deg 360deg);
+ box-shadow:inset 0 0 0 3px #765938;
+}
+#season-wheel:before,#season-wheel:after{content:'';position:absolute;background:#6d5539a8;z-index:1}
+#season-wheel:before{width:2px;top:0;bottom:0;left:calc(50% - 1px)}
+#season-wheel:after{height:2px;left:0;right:0;top:calc(50% - 1px)}
+#season-wheel .season-symbol{position:absolute;z-index:2;font-size:19px;color:#493721;text-shadow:0 1px #fff7}
+#season-wheel .spr{left:15%;top:12%}#season-wheel .sum{right:14%;top:12%}
+#season-wheel .aut{right:14%;bottom:11%}#season-wheel .win{left:15%;bottom:11%}
+#season-wheel .season-hand{
+ position:absolute;z-index:3;top:50%;left:calc(50% - 3px);
+ width:6px;height:34px;border:1px solid #5d3d29;border-radius:4px;
+ background:#f2dfaa;transform-origin:50% 2px;
+ transform:rotate(var(--season-angle,145deg));transition:transform .6s ease;
+}
+#season-wheel .season-hub{position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);width:12px;height:12px;border:2px solid #5d442a;background:#ead39e;border-radius:50%;z-index:4}
+#season-tip{
+ display:none;position:absolute;left:0;bottom:115px;min-width:215px;max-width:290px;
+ color:#47351f;background:linear-gradient(115deg,#faefcf,#e2cb9c);
+ border:2px solid #916d42;box-shadow:0 5px 15px #0007;
+ border-radius:4px;padding:12px;line-height:1.6;text-align:left;
+}
+#season-tip strong{display:block;font-size:16px;margin-bottom:4px}
+#season-hud:hover #season-tip,#season-hud:focus-within #season-tip{display:block}
+footer#build{
+ bottom:14px;padding:8px 12px 5px;
+ max-width:min(770px,calc(100vw - 580px));min-width:310px;
+ border-radius:5px 5px 11px 11px;
+}
+#categories{justify-content:center;border-bottom:1px solid #987a50;padding:3px 0 6px;gap:5px}
+#categories button{
+ display:grid;justify-items:center;gap:2px;min-width:70px;
+ color:#f4e3be;font:bold 11px Georgia,serif;padding:4px 7px;border:1px solid transparent;
+}
+#categories button.selected{background:linear-gradient(#8e6d42,#51341f)!important;border-color:#c19d60}
+#categories button svg{width:28px;height:28px;stroke:#503721;stroke-width:1.5;fill:none}
+#categories .demolish{margin-left:0;border-left:0;padding-left:7px;color:#e1a28c}
+#categories button:hover{background:#765633}
+#categories [data-category='Harvest']{color:#b9d49b}
+#tools{max-width:700px;gap:6px;scrollbar-color:#b39964 transparent;padding-top:5px}
+#tools button{background:#3c2b1dd6;border:1px solid #876943;border-radius:4px}
+#tools button:hover{background:#665032}
+#tools button.selected{border-color:#e4c480}
+#tools img{background:linear-gradient(#f0dcb016,#caa26b0d)}
+#tools strong{font:bold 12px Georgia,serif}
+#tools .cost{color:#d1b789}
+#build-hint{color:#cbb993}
+#notice{background:linear-gradient(#f2deaf,#ceb181);color:#533b22;border:2px solid #85633c;box-shadow:0 3px 8px #0006;font:12px Georgia,serif}
+#alerts{left:auto;right:14px;bottom:13px;max-width:250px}
+#alerts summary{color:#f1d291}
+#intro{max-width:315px}
+#intro h2{color:#f3dbad}
+#intro .building-thumb{background:#ad955533}
+#perf{bottom:170px}
+@media(max-width:1150px){
+ footer#build{max-width:calc(100vw - 405px);left:auto;right:8px;transform:none;min-width:340px}
+ #resources{left:96px;bottom:14px;max-width:300px;padding:6px}
+ #season-hud{left:6px;bottom:14px;width:82px;height:82px}
+ #season-wheel .season-symbol{font-size:15px}
+ #season-wheel .season-hand{height:24px}
+ #alerts{bottom:calc(var(--build-height,180px) + 18px)}
+}
+@media(max-width:760px){
+ #date{top:6px;left:7px;font-size:12px!important;min-width:130px;padding:6px 10px!important}
+ #time{top:7px;right:7px;height:38px}
+ #resources{left:7px;bottom:calc(var(--build-height,175px) + 12px);max-width:240px;min-height:0}
+ #season-hud{left:5px;bottom:5px;width:72px;height:72px}
+ footer#build{left:87px;right:5px;bottom:5px;max-width:calc(100vw - 94px);min-width:0}
+ #categories button{min-width:44px;padding:3px;font-size:9px}
+ #categories button svg{width:21px;height:21px}
+ #tools{max-width:calc(100vw - 121px)}
+ #tools button{min-width:69px;width:69px}
+ #tools img{width:57px;height:45px}
+ #alerts{bottom:calc(var(--build-height,175px) + 16px);right:5px}
+ #notice{bottom:calc(var(--build-height,175px) + 18px)}
+ #intro{top:85px}
+}
