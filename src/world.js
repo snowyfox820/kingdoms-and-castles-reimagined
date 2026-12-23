@@ -43,7 +43,7 @@ export function calendar(w){const month=Math.floor(w.tick/200)%12;return {year:1
 export function summary(w){const beds=w.buildings.filter(b=>b.complete).reduce((a,b)=>a+(TYPES[b.type].beds||0),0),happy=w.citizens.length?w.citizens.reduce((a,c)=>a+c.happiness,0)/w.citizens.length:0;return {population:w.citizens.length,beds,happy:Math.round(happy),...totals(w),homeless:w.citizens.filter(c=>!c.home).length};}
 function destination(w,c,goal){const p=path(w,c.x,c.z,goal);if(p===null)return false;c.route=p;return true;}
 function haul(w,c,source,dest,resource,qty){qty=Math.min(qty,c.capacity,(source.inv[resource]||0)-held(w,source.id,resource));if(qty<=0||!destination(w,c,source))return false;const end=c.route.at(-1)||c;if(path(w,end.x,end.z,dest)===null){c.route=[];return false;}c.task={kind:'haul',source:source.id,dest:dest.id,resource,qty,stage:'pickup'};reservationCaches.delete(w);return true;}
-function sourceFor(w,dest,r){return (reservations(w).sources.get(r)||[]).filter(b=>b.id!==dest.id&&(b.type!=='market'||(TYPES[dest.type].beds&&dest.type!=='keep'))).sort((a,b)=>Math.hypot(a.x-dest.x,a.z-dest.z)-Math.hypot(b.x-dest.x,b.z-dest.z));}
+function sourceFor(w,dest,r){return (reservations(w).sources.get(r)||[]).filter(b=>b.id!==dest.id&&(b.type!=='market'||TYPES[dest.type].beds)).sort((a,b)=>Math.hypot(a.x-dest.x,a.z-dest.z)-Math.hypot(b.x-dest.x,b.z-dest.z));}
 
 function request(w,c,dest,r,qty){for(const source of sourceFor(w,dest,r))if(haul(w,c,source,dest,r,qty))return true;return false;}
 
@@ -54,7 +54,13 @@ function storage(w,r,exclude){return w.buildings.filter(b=>b.complete&&b.id!==ex
 
 function assign(w,c){if(c.carry){const dest=storage(w,c.carry.resource)[0]||w.buildings[0];if(destination(w,c,dest))c.task={kind:'haul',source:0,dest:dest.id,resource:c.carry.resource,qty:c.carry.qty,stage:'delivery'};reservationCaches.delete(w);return;}
 // Household distribution comes before new construction and production.
-if((reservations(w).available.get('food')||0)>0)for(const b of reservations(w).housing){const residents=(reservations(w).homes.get(b.id)||0),target=b.type==='market'?25:Math.max(4,residents*3),need=target-b.inv.food-incoming(w,b.id,'food');if(need>0&&request(w,c,b,'food',need))return;}
+if((reservations(w).available.get('food')||0)>0)for(const b of [...reservations(w).housing].sort((a,b)=>{
+const homes=reservations(w).homes;
+const priority=x=>x.type==='market'?100:
+(x.inv.food+incoming(w,x.id,'food'))/
+Math.max(1,homes.get(x.id)||0);
+return priority(a)-priority(b);
+})){const residents=(reservations(w).homes.get(b.id)||0),target=b.type==='market'?25:residents*3,need=target-b.inv.food-incoming(w,b.id,'food');if(need>0&&request(w,c,b,'food',need))return;}
 for(const tile of markedTrees(w)){if(w.citizens.some(q=>q.task?.kind==='harvest'&&q.task.tile===tile.z*48+tile.x))continue;if(destination(w,c,tile.z*48+tile.x)){c.task={kind:'harvest',tile:tile.z*48+tile.x,remaining:50};return;}}
 for(const b of reservations(w).sites){for(const [r,n]of Object.entries(constructionState(b).required)){const need=n-b.delivered[r]-incoming(w,b.id,r);if(need>0&&request(w,c,b,r,need))return;}if(constructionState(b).ready&&!w.citizens.some(q=>q.task?.kind==='build'&&q.task.building===b.id)){if(destination(w,c,b)){c.task={kind:'build',building:b.id};return;}}}
 // Production output must physically reach storage before another batch starts.
@@ -75,7 +81,9 @@ if(tile){if(def.resource==='forest'){tile.forest=false;tile.regrow=w.tick+1800;}
 function households(w){reservationCaches.delete(w);const homes=w.buildings.filter(b=>b.complete&&TYPES[b.type].beds);for(const c of w.citizens){if(!homes.some(b=>b.id===c.home))c.home=null;}for(const c of w.citizens)if(!c.home){const b=homes.find(b=>w.citizens.filter(q=>q.home===b.id).length<TYPES[b.type].beds);if(b)c.home=b.id;}
 // Prefer houses over the temporary keep accommodation.
 for(const c of w.citizens.filter(q=>q.home===1)){const b=homes.find(b=>b.id!==1&&w.citizens.filter(q=>q.home===b.id).length<TYPES[b.type].beds);if(b)c.home=b.id;}
-for(const c of w.citizens){const home=homes.find(b=>b.id===c.home);if(w.tick%300===0){if(home?.inv.food>=1){home.inv.food--;w.ledger.consumed.food++;c.hunger=Math.max(0,c.hunger-25);}else c.hunger=Math.min(100,c.hunger+16);}
+for(const c of w.citizens){const home=homes.find(b=>b.id===c.home);if(w.tick%300===0){const pantry=home||w.buildings.find(b=>
+b.complete&&b.type==='keep');
+if(pantry?.inv.food>=1){pantry.inv.food--;w.ledger.consumed.food++;c.hunger=Math.max(0,c.hunger-25);}else c.hunger=Math.min(100,c.hunger+16);}
 const services=w.buildings.filter(b=>b.complete&&TYPES[b.type].service&&Math.hypot(b.x-(home?.x||c.x),b.z-(home?.z||c.z))<=TYPES[b.type].radius);c.factors={food:c.hunger>20?-Math.round(c.hunger*.5):15,housing:home?10:-30,water:services.some(b=>b.type==='well')?8:-5,services:services.length*3,employment:c.job?4:0,tax:-w.tax*5};c.happiness=Math.max(0,Math.min(100,55+Object.values(c.factors).reduce((a,b)=>a+b,0)));if(c.hunger>=80)c.health=Math.max(0,c.health-1);else c.health=Math.min(100,c.health+.2);}
 for(const c of [...w.citizens])if(c.health<=0||c.age>85){if(c.carry)w.buildings[0].inv[c.carry.resource]+=c.carry.qty;w.citizens=w.citizens.filter(q=>q!==c);w.stats.deaths++;event(w,`${c.name} died`);}
 if(w.tick%400===0){const s=summary(w);if(s.population<s.beds&&s.happy>=60&&s.food>s.population*2&&s.population<150){addCitizen(w);event(w,'A new citizen arrived');}}
