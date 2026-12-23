@@ -10,7 +10,7 @@ const actorColors=[new T.Color('#647c91'),new T.Color('#a76548')],white=new T.Co
 export class View extends CameraView{
  constructor(canvas,inspect=false){super();this.canvas=canvas;this.inspect=inspect;this.scene=new T.Scene();this.scene.background=new T.Color('#82b7cf');this.renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.0;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.camera=new T.OrthographicCamera();this.target=new T.Vector3(inspect?0:24,0,inspect?0:24);this.yaw=inspect?.66:.72;this.pitch=inspect?.55:.72;this.zoom=inspect?1.55:11.5;this.zoomTarget=this.zoom;
  this.scene.add(new T.HemisphereLight('#edf4ed','#799575',1.5));this.sun=new T.DirectionalLight('#fff3df',1.8);this.sun.position.set(inspect?-6:12,inspect?12:28,inspect?8:34);this.sun.target.position.copy(this.target);this.scene.add(this.sun,this.sun.target);this.sun.castShadow=true;Object.assign(this.sun.shadow.camera,{left:-28,right:28,top:28,bottom:-28,near:.1,far:80});this.sun.shadow.bias=-.0002;this.sun.shadow.normalBias=.015;
- this.terrain=new T.Group();this.foliage=new T.Group();this.structures=new T.Group();this.actors=new T.Group();this.animations=new T.Group();this.preview=new T.Group();this.overlays=new T.Group();this.scene.add(this.terrain,this.foliage,this.structures,this.actors,this.animations,this.preview,this.overlays);this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0);this.previous=new Map();this.animateParts=[];this.rebuilds={terrain:0,foliage:0,buildings:0};this.setQuality('High');this.bind();this.resize();window.addEventListener('resize',()=>this.resize());
+ this.terrain=new T.Group();this.foliage=new T.Group();this.structures=new T.Group();this.actors=new T.Group();this.animations=new T.Group();this.preview=new T.Group();this.overlays=new T.Group();this.scene.add(this.terrain,this.foliage,this.structures,this.actors,this.animations,this.preview,this.overlays);this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0);this.previous=new Map();this.animateParts=[];this.rockMorphs=new Map();this.rebuilds={terrain:0,foliage:0,buildings:0};this.setQuality('High');this.bind();this.resize();window.addEventListener('resize',()=>this.resize());
  }
  setQuality(q){this.quality=q;const cfg={Low:[.8,false,512],Medium:[1.25,true,1024],High:[1.5,true,2048],Auto:[1.25,true,1024]}[q]||[1.25,true,1024];this.renderer.setPixelRatio(Math.min(devicePixelRatio,cfg[0]));this.renderer.shadowMap.enabled=cfg[1];this.sun.shadow.mapSize.set(cfg[2],cfg[2]);if(this.sun.shadow.map){this.sun.shadow.map.dispose();this.sun.shadow.map=null;}this.renderer.shadowMap.needsUpdate=true;this.structureSignature=null;this.forestSignature=null;this.resize();}
  clear(group){for(const o of [...group.children]){group.remove(o);o.traverse?.(m=>{if(m.isInstancedMesh)m.dispose();if(m.userData.ownedGeometry)m.geometry?.dispose();if(m.userData.inspectionMaterial)m.userData.inspectionMaterial.dispose();if(m.userData.ownedMaterial)m.material?.dispose();});}}
@@ -21,12 +21,43 @@ export class View extends CameraView{
  const water=new T.Mesh(waterGeo,waterMat);water.rotation.x=-Math.PI/2;water.position.set(24,-.07,24);this.terrain.add(water);const shallows=w.tiles.filter(t=>!t.land&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dz])=>w.tiles[(t.z+dz)*48+t.x+dx]?.land)),shore=new T.InstancedMesh(cube,material('#62bfcc'),shallows.length);
  shallows.forEach((t,i)=>{d.position.set(t.x,-.061,t.z);d.scale.set(.99,.008,.99);d.updateMatrix();shore.setMatrixAt(i,d.matrix);});this.terrain.add(shore);this.season=Math.floor(w.tick/600)%4;this.updateFoliage(w);this.buildings(w);
  }
- updateFoliage(w){const growth=w.tiles.filter(t=>t.regrow).map(t=>(t.regrow-w.tick<600?1:0)).join('');const signature=w.terrainRevision+':'+Math.floor(w.tick/600)%4+':'+this.quality+':'+growth;if(signature===this.forestSignature)return;this.forestSignature=signature;this.terrainVersion=w.terrainRevision;this.clear(this.foliage);this.rebuilds.foliage++;const source=new T.Group();const season=Math.floor(w.tick/600)%4;
- for(const t of w.tiles){if(!t.land)continue;let g;if(t.forest){const n=Math.floor(t.tone*100)%3;g=building((t.tone>.35?'broadleaf_':'conifer_')+n);const scale=.8+t.tone*.3;g.scale.setScalar(scale);g.rotation.y=t.tone*Math.PI*2;}else if(t.regrow){g=building(t.regrow-w.tick<600?'sapling':'stump');}else if(t.rock){g=building(t.tone>.5?'stone_deposit':'iron_deposit');g.scale.setScalar(.8+t.tone*.25);}else continue;g.position.set(t.x,0,t.z);if(season>1&&t.forest)g.traverse(o=>{if(o.isMesh)o.userData.tint=season===2?'#d8ae73':'#c8d1c4';});source.add(g);if(t.marked)box(source,t.x,.015,t.z,.88,.025,.88,'#ccbd6d');}
+ updateFoliage(w){const growth=w.tiles.filter(t=>t.regrow).map(t=>(t.regrow-w.tick<600?1:0)).join('');const signature=w.terrainRevision+':'+Math.floor(w.tick/600)%4+':'+this.quality+':'+growth;if(signature===this.forestSignature)return;this.forestSignature=signature;this.terrainVersion=w.terrainRevision;this.clear(this.foliage);this.rockMorphs.clear();this.rebuilds.foliage++;const source=new T.Group();const season=Math.floor(w.tick/600)%4;
+ for(const t of w.tiles){if(!t.land)continue;let g;if(t.forest){const n=Math.floor(t.tone*100)%3;g=building((t.tone>.35?'broadleaf_':'conifer_')+n);const scale=.8+t.tone*.3;g.scale.setScalar(scale);g.rotation.y=t.tone*Math.PI*2;}else if(t.regrow){g=building(t.regrow-w.tick<600?'sapling':'stump');}else if(t.rock){g=building(t.tone>.5?'stone_deposit':'iron_deposit');g.scale.setScalar(.8+t.tone*.25);}else continue;g.position.set(t.x,0,t.z);if(t.rock&&t.tone>.5&&metadata?.customAssets?.stone_deposit){const meshes=[];g.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences&&o.morphTargetDictionary)meshes.push(o);});if(meshes.length){this.foliage.add(g);this.rockMorphs.set(t.z*48+t.x,{tile:t,meshes});continue;}}if(season>1&&t.forest)g.traverse(o=>{if(o.isMesh)o.userData.tint=season===2?'#d8ae73':'#c8d1c4';});source.add(g);if(t.marked)box(source,t.x,.015,t.z,.88,.025,.88,'#ccbd6d');}
  this.batch(source,this.foliage);
+ }
+ updateStoneExcavations(w){
+  if(!this.rockMorphs?.size)return;
+  const sites=new Map();
+  for(const b of w.buildings){
+   if(b.type!=='quarry')continue;
+   const key=b.stoneTile;
+   if(!Number.isInteger(key))continue;
+   const group=sites.get(key)||[];group.push(b);sites.set(key,group);
+  }
+  for(const[key,{tile,meshes}]of this.rockMorphs){
+   const levels={North:0,East:0,South:0,West:0};
+   for(const b of sites.get(key)||[]){
+    const phase=b.complete?null:constructionState(b);
+    // The rock stays natural until excavation work actually begins.
+    const fraction=b.complete?1:phase.index<2?0:phase.index===2?phase.phaseProgress:1;
+    let face;
+    if(b.x>tile.x)face='East';
+    else if(b.x<tile.x)face='West';
+    else if(b.z>tile.z)face='South';
+    else face='North';
+    levels[face]=Math.max(levels[face],fraction);
+   }
+   for(const mesh of meshes){
+    for(const[name,index]of Object.entries(mesh.morphTargetDictionary)){
+      const face=/Excavate_(North|East|South|West)/i.exec(name)?.[1];
+      if(face)mesh.morphTargetInfluences[index]=levels[face.charAt(0).toUpperCase()+face.slice(1).toLowerCase()];
+    }
+   }
+  }
  }
  wallMask(w,b){let mask=0;for(const[dx,dz,bit]of [[-1,0,1],[1,0,2],[0,1,4],[0,-1,8]]){const n=buildingAt(w,b.x+dx,b.z+dz);if(n&&['wall','gate','tower'].includes(n.type)&&n.complete&&(n.level||1)>=(b.level||1))mask|=bit;}return mask;}
  buildings(w){
+ this.updateStoneExcavations(w);
  const jobs=new Map(w.citizens.filter(c=>c.task?.kind==='produce').map(c=>[c.job,c.task]));this.activeJobs=jobs;
  if(this.buildingWorld!==w){this.clear(this.structures);this.clear(this.animations);this.buildingChunks=new Map();this.buildingWorld=w;}
  const chunks=new Map();for(const b of w.buildings){const def=TYPES[b.type],phase=b.complete?null:constructionState(b),stage=b.complete?4:b.progress===0?0:Math.min(3,1+Math.floor(b.progress/Math.max(1,def.work)*3));const task=jobs.get(b.id),crop=Math.floor(w.tick/600)%4===3?0:task?Math.min(3,1+Math.floor((1-task.remaining/def.period)*3)):b.inv.food||b.inv.grain?4:0;
