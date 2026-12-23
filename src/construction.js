@@ -28,7 +28,7 @@ const FIELD_PHASES = Object.freeze([
 
 export function phasesFor(type){
   if(type==='quarry')return QUARRY_PHASES;
-  if(type==='road')return ROAD_PHASES;
+  if(['road','gravel_road','stone_road'].includes(type))return ROAD_PHASES;
   if(type==='farm'||type==='orchard')return FIELD_PHASES;
   return DEFAULT_PHASES;
 }
