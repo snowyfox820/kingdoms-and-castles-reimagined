@@ -77,7 +77,7 @@
  box-shadow:0 5px 20px #0008;z-index:20;font:13px/1.5 Georgia,serif;text-align:left}
 #season-tooltip strong{display:block;font-size:16px;border-bottom:1px solid #c4aa77;margin-bottom:5px}
 #season-wheel:hover #season-tooltip,#season-wheel:focus-visible #season-tooltip{display:block}
-footer#build{left:50%;bottom:16px;z-index:5;padding:7px 9px;
+footer#build{left:calc(50% + 220px);bottom:16px;z-index:5;padding:7px 9px;
  max-width:min(840px,calc(100vw - 505px));
  background:repeating-linear-gradient(1deg,#ffffff05 0 1px,transparent 2px 10px),linear-gradient(#644730,#382719);
  border:2px solid #ac8d5d;outline:2px solid #2f2118;outline-offset:-5px;
@@ -105,7 +105,7 @@ footer#build .tools .cost{font:11px Georgia,serif;color:#dbc59d}
 #alerts{position:fixed;right:15px;left:auto;top:74px;bottom:auto;max-width:300px;
  background:linear-gradient(#62452f,#352619);border:2px solid #a48659;color:#e6d3aa;z-index:5}
 #intro{z-index:5;background:linear-gradient(145deg,#664b32,#32251b);
- border:2px solid #a88c61;top:73px;max-height:calc(100vh - 230px)}
+ border:2px solid #a88c61;top:73px;max-height:calc(100vh - 335px)}
 #tutorial{z-index:4;background:linear-gradient(#71533a,#3a291d);border:2px solid #b69a67}
 #settings-dialog,#help-dialog{background:linear-gradient(140deg,#705139,#35261b);border:2px solid #b19a72}
 @media(max-width:1300px){
@@ -118,7 +118,7 @@ footer#build .tools .cost{font:11px Georgia,serif;color:#dbc59d}
  #categories .category-emblem{font-size:22px}
 }
 @media(max-width:1000px){
- footer#build{bottom:11px;max-width:calc(100vw - 24px);width:auto;min-width:min(680px,calc(100vw - 24px))}
+ footer#build{left:50%;bottom:11px;max-width:calc(100vw - 24px);width:auto;min-width:min(680px,calc(100vw - 24px))}
  #resources{bottom:calc(var(--build-height,190px) + 26px);left:111px}
  #season-area{bottom:calc(var(--build-height,190px) + 32px)}
  #alerts{top:75px}
