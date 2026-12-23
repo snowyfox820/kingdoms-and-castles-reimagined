@@ -2,6 +2,7 @@ import{View}from'./render.js?v=021e';
 import{loadModels,metadata}from'./model-library.js?v=021e';
 import{createWorld,place,validate,demolish,step,encode,decode,TYPES,RESOURCES,summary,calendar,warnings,buildingAt,upgrade,markHarvest}from'./world.js?v=021e';
 import{createDemo}from'./demos.js?v=021e';
+import{constructionState}from'./construction.js';
 import{fixture as benchmarkFixture}from'../tools/benchmark-fixtures.mjs';
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),inspect=params.get('inspect'),demo=params.get('demo');
 const stress=Number(params.get('stress')||0),stressPopulation={1:8,25:40,100:150,250:400,500:1000}[stress];if(stress&&!stressPopulation)throw Error('Unsupported benchmark size');
@@ -13,7 +14,9 @@ function download(name,content,type='application/json'){const a=document.createE
 function fitHUD(){document.documentElement.style.setProperty('--build-height',$('build').getBoundingClientRect().height+'px');}
 window.addEventListener('resize',fitHUD);
 function palette(){
- $('categories').innerHTML=['Town','Food','Industry','Defence'].map(c=>`<button data-category="${c}" class="${category===c?'selected':''}">${c}</button>`).join('')+'<button data-category="Harvest" title="Mark trees for free manual harvesting when timber is low">Harvest trees</button><button class="demolish" data-category="Demolish" title="Cancel construction or demolish a building">Demolish</button>';
+ const emblems={Town:'♜',Food:'✿',Industry:'⚒',Defence:'⚔',Harvest:'♣',Demolish:'✕'};
+ const categoryButton=(c,title=c,cls='')=>`<button data-category="${c}" class="${cls|| (category===c?'selected':'')}" title="${title}"><span class="category-emblem" aria-hidden="true">${emblems[c]}</span><span>${c==='Harvest'?'Harvest trees':c}</span></button>`;
+ $('categories').innerHTML=['Town','Food','Industry','Defence'].map(c=>categoryButton(c)).join('')+categoryButton('Harvest','Mark trees for manual timber harvesting')+categoryButton('Demolish','Cancel construction or demolish a building','demolish');
  $('categories').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.category==='Harvest'){select('harvest');return;}if(b.dataset.category==='Demolish'){select('demolish');return;}category=b.dataset.category;palette();});
  $('tools').innerHTML=Object.entries(TYPES).filter(([t,d])=>d.category===category&&t!=='keep').map(([t,d])=>`<button data-tool="${t}" aria-label="${d.name.replace('Timber ','')} ${inventory(d.cost)}" class="${tool===t?'selected':''}" title="${d.name}: ${inventory(d.cost)}. ${d.recipe?'Produces '+inventory(d.recipe):d.beds?d.beds+' beds':d.storage?'Local storage':d.service?'Town service':'Settlement infrastructure'}"><img src="assets/v021/${t}.png?v=021e" alt="" width="78" height="59"><strong>${d.name.replace('Timber ','').replace('Castle ','').replace('Starting ','')}</strong><span class="cost">${Object.entries(d.cost).map(([r,n])=>n+({wood:'w',stone:'s',tools:'t'}[r]||r)).join(' · ')}</span></button>`).join('');
  $('tools').querySelectorAll('button').forEach(b=>b.onclick=()=>select(b.dataset.tool));updateAvailability();requestAnimationFrame(fitHUD);
@@ -24,7 +27,8 @@ let lastPanel='';
 function panel(){if(inspect)return;const b=world.buildings.find(b=>b.id===selected?.building),c=world.citizens.find(c=>c.id===selected?.citizen);let html='';if(!b&&!c){$('intro').hidden=true;lastPanel='';return;}$('intro').hidden=false;
 if(b){const d=TYPES[b.type];$('panel-label').textContent=b.complete?'BUILDING INSPECTOR':'CONSTRUCTION SITE';$('panel-title').textContent=d.name;
 html=`<img class="building-thumb" alt="${d.name}" src="assets/v021/${b.type}.png?v=021e"><dl><dt>Status</dt><dd>${b.complete?'Operational':'Under construction'}</dd>${d.beds?`<dt>Residents</dt><dd>${world.citizens.filter(c=>c.home===b.id).length} / ${d.beds}</dd>`:''}${d.workers?`<dt>Worker limit</dt><dd>${b.workers}</dd><dt>Active workers</dt><dd>${world.citizens.filter(c=>c.job===b.id).length}</dd>`:''}${b.type==='wall'?`<dt>Wall levels</dt><dd>${b.level} / 4</dd>`:''}</dl>`;
-if(!b.complete){html+=`<progress max="${d.work}" value="${b.progress}"></progress><p>Delivered: ${inventory(b.delivered)}<br>Required: ${inventory(d.cost)}</p>`;}else{html+=`<div class="inventory">Local inventory<br>${inventory(b.inv)}</div><p>Storage: ${Object.values(b.inv).reduce((a,n)=>a+n,0)} / ${d.capacity}</p>`;if(d.recipe)html+=`<p>Per batch: ${inventory(d.recipe)}<br>${d.inputs?'Consumes: '+inventory(d.inputs)+'<br>':''}${d.period/10} seconds of work, plus walking.<br>Produced so far: ${inventory(b.produced)}</p><button id="work-toggle">${b.workers?'Pause production':'Resume production'}</button>`;if(b.type==='farm')html+=`<button id="crop-toggle">Crop: ${b.mode==='grain'?'grain':'food'} (click to change)</button>`;if(['hovel','house'].includes(b.type))html+='<button id="upgrade">Upgrade housing</button>';if(b.type==='keep')html+=`<p>Annual tax: ${world.tax} gold / person</p><button id="tax-down">Lower tax</button><button id="tax-up">Raise tax</button>`;if(b.blocked)html+=`<p>${esc(b.blocked)}</p>`;}
+if(!b.complete){const phase=constructionState(b),builders=world.citizens.filter(c=>c.task?.kind==='build'&&c.task.building===b.id).length;
+html+=`<div class="construction-phase"><strong>Phase ${phase.index+1} of ${phase.count}: ${esc(phase.name)}</strong><progress max="${phase.work}" value="${b.progress}"></progress><p>${Math.round(phase.overallProgress*100)}% built · ${builders?builders+' builder working':phase.ready?'Waiting for a builder':'Waiting for materials'}</p><p>At site: ${inventory(b.delivered)}<br>Current phase requires: ${inventory(phase.required)}</p>${Object.keys(phase.missing).length?`<p class="construction-waiting">Still needed: ${inventory(phase.missing)}</p>`:''}</div>`;}else{html+=`<div class="inventory">Local inventory<br>${inventory(b.inv)}</div><p>Storage: ${Object.values(b.inv).reduce((a,n)=>a+n,0)} / ${d.capacity}</p>`;if(d.recipe)html+=`<p>Per batch: ${inventory(d.recipe)}<br>${d.inputs?'Consumes: '+inventory(d.inputs)+'<br>':''}${d.period/10} seconds of work, plus walking.<br>Produced so far: ${inventory(b.produced)}</p><button id="work-toggle">${b.workers?'Pause production':'Resume production'}</button>`;if(b.type==='farm')html+=`<button id="crop-toggle">Crop: ${b.mode==='grain'?'grain':'food'} (click to change)</button>`;if(['hovel','house'].includes(b.type))html+='<button id="upgrade">Upgrade housing</button>';if(b.type==='keep')html+=`<p>Annual tax: ${world.tax} gold / person</p><button id="tax-down">Lower tax</button><button id="tax-up">Raise tax</button>`;if(b.blocked)html+=`<p>${esc(b.blocked)}</p>`;}
 }else if(c){$('panel-label').textContent='CITIZEN INSPECTOR';$('panel-title').textContent=c.name;html=`<dl><dt>Age</dt><dd>${c.age}</dd><dt>Health</dt><dd>${Math.round(c.health)}%</dd><dt>Hunger</dt><dd>${c.hunger}%</dd><dt>Happiness</dt><dd>${c.happiness}%</dd><dt>Home</dt><dd>${c.home?'#'+c.home:'Homeless'}</dd><dt>Employment</dt><dd>${c.job?'Building #'+c.job:'General worker'}</dd><dt>Task</dt><dd>${c.task?.kind||'Available'}</dd></dl><p>Carrying: ${c.carry?c.carry.qty+' '+c.carry.resource:'Nothing'} (capacity ${c.capacity})</p><p>Happiness reasons: ${Object.entries(c.factors||{}).map(([r,n])=>`${r} ${n>0?'+':''}${n}`).join(', ')}</p>`;
 }else{const s=summary(world);$('panel-label').textContent='YOUR FIRST SETTLEMENT';$('panel-title').textContent='Build a place to belong';html=`<p>Eight settlers, an island and a new beginning.</p><ul>${[[world.buildings.some(b=>b.complete&&TYPES[b.type].beds&&b.type!=='keep'),'Build housing'],[world.buildings.filter(b=>b.complete&&TYPES[b.type].recipe?.food).length>=2,'Finish two food producers'],[world.ledger.produced.wood>0,'Harvest timber'],[world.ledger.produced.stone>0,'Quarry stone'],[s.population>8,'Welcome new citizens'],[world.buildings.some(b=>b.complete&&b.type==='wall'),'Build a castle wall']].map(([ok,s])=>`<li>${ok?'✓':'○'} ${s}</li>`).join('')}</ul><p>Click buildings to manage workers. Click citizens to see their needs.</p>`;}
 if(html===lastPanel)return;lastPanel=html;$('details').innerHTML=html;
@@ -33,10 +37,42 @@ if($('crop-toggle'))$('crop-toggle').onclick=()=>{b.mode=b.mode==='grain'?'food'
 if($('upgrade'))$('upgrade').onclick=()=>{notice(upgrade(world,b.id)||'Housing upgrade queued; citizens will deliver materials.');view.buildings(world);panel();};
 if($('tax-down'))$('tax-down').onclick=()=>{world.tax=Math.max(0,world.tax-1);panel();};if($('tax-up'))$('tax-up').onclick=()=>{world.tax=Math.min(4,world.tax+1);panel();};
 }const resourceIcons={food:'●',wood:'▰',stone:'◆',gold:'◉',iron:'⬡',charcoal:'●',tools:'⚒',grain:'≋',flour:'◇'};
-function stats(){if(inspect)return;const s=summary(world),date=calendar(world);if(!$('population'))$('resources').innerHTML='<span title="Residents / available beds"><b id="population"></b><small class="resource-name">People / beds</small></span><span title="Average citizen happiness"><b id="happiness"></b><small class="resource-name">Happy</small></span>'+RESOURCES.map(r=>`<span id="resource-${r}" title="${r} held in local inventories and carried by workers"><i class="resource-icon">${resourceIcons[r]}</i><b id="${r}"></b><small class="resource-name">${r}</small></span>`).join('')+'<b id="count" hidden></b>';
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const seasonDetails={
+ Spring:'The growing season is active. Farms and orchards can produce when supplied with workers.',
+ Summer:'Fields remain productive when staffed. Maintain food supplies before winter.',
+ Autumn:'The last growing months. Build up reserves for the winter dormancy.',
+ Winter:'Farms and orchards stop starting new production. Stored food remains essential.'
+};
+let lastMoods='';
+function renderMoods(){
+ const groups={Peasants:[],Crafters:[],Guards:[]};
+ const roles=new Map(world.buildings.map(b=>[b.id,b.type]));
+ const peasantTypes=new Set(['farm','orchard','forester','quarry','fishing']);
+ for(const c of world.citizens){
+  const type=roles.get(c.job);
+  const group=type&&TYPES[type]?.category==='Defence'?'Guards':type&&!peasantTypes.has(type)?'Crafters':'Peasants';
+  groups[group].push(c);
+ }
+ const notes={Peasants:'Farmers, gatherers and unassigned settlers.',Crafters:'Artisans and workshop workers.',Guards:'Assigned defenders. No fabricated guard scores.'};
+ const html=Object.entries(groups).map(([name,people])=>{
+  const score=people.length?Math.round(people.reduce((n,c)=>n+c.happiness,0)/people.length):null;
+  const keys=[...new Set(people.flatMap(c=>Object.keys(c.factors||{})))];
+  const factors=keys.map(k=>({name:k,value:Math.round(people.reduce((n,c)=>n+(c.factors?.[k]||0),0)/people.length)})).sort((a,b)=>Math.abs(b.value)-Math.abs(a.value));
+  const lines=factors.map(f=>`<span class="${f.value>=0?'positive':'negative'}"><em>${esc(f.name)}</em><b>${f.value>=0?'+':''}${f.value}</b></span>`).join('');
+  return `<div class="mood-group" tabindex="0" aria-label="${name}: ${score===null?'No residents':score+'% happiness'}"><b>${score===null?'—':score+'%'}</b><small>${name}</small><div class="mood-tip"><strong>${name}: ${score===null?'No residents':score+'%'}</strong><p>${notes[name]} ${people.length} residents.</p>${lines||'<p>Assign residents to this group to see their actual happiness factors.</p>'}</div></div>`;
+ }).join('');
+ if(html!==lastMoods){$('mood-groups').innerHTML=html;lastMoods=html;}
+}
+function stats(){if(inspect)return;const s=summary(world),date=calendar(world);
+ if(!$('population'))$('resources').innerHTML='<div class="settlement-figures"><span title="Residents and beds"><i class="resource-icon">♟</i><b id="population"></b><small>People / beds</small></span><span title="Overall happiness"><b id="happiness"></b><small>Happy</small></span></div><div id="mood-groups" aria-label="Citizen happiness by group"></div><div id="resource-list">'+RESOURCES.map(r=>`<span id="resource-${r}" title="${r} held in local inventories and carried by workers"><i class="resource-icon">${resourceIcons[r]}</i><b id="${r}"></b><small class="resource-name">${r}</small></span>`).join('')+'</div><b id="count" hidden></b>';
  $('population').textContent=`${s.population} / ${s.beds}`;$('happiness').textContent=s.happy+'%';$('count').textContent=world.buildings.length;
+ renderMoods();
  for(const r of RESOURCES){const basic=['food','wood','stone','gold'].includes(r),relevant=s[r]>0||world.buildings.some(b=>TYPES[b.type].recipe?.[r]);$('resource-'+r).hidden=!basic&&!relevant;$(r).textContent=Math.floor(s[r]);}
- $('date').textContent=`Year ${date.year} · ${date.season}`;$('intro').style.top=Math.max(104,$('resources').getBoundingClientRect().bottom+12)+'px';
+ $('date').textContent=`Year ${date.year} · ${monthNames[date.month-1]}`;
+ $('season-wheel').style.setProperty('--season-angle',(-135+(Math.floor((date.month-1)/3)*90))+'deg');
+ $('season-tooltip').innerHTML='<strong>'+date.season+' · '+monthNames[date.month-1]+'</strong>'+seasonDetails[date.season];
+ $('intro').style.top='76px';
  const alerts=warnings(world).filter(s=>!s.startsWith('Settlement stable'));const html=alerts.map(s=>`<p>${esc(s)}</p>`).join('');$('alerts').hidden=!alerts.length;if($('warnings').innerHTML!==html)$('warnings').innerHTML=html;$('warning-summary').textContent=alerts.length?alerts[0].split(':')[0]:'Steward’s report';
  const events=world.events.map(e=>`<p>Year ${1+Math.floor(e.tick/2400)} · ${esc(e.text)}</p>`).join('');if($('events').innerHTML!==events)$('events').innerHTML=events;updateAvailability();panel();
 }
