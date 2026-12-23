@@ -17,7 +17,7 @@ export const TYPES={
  market:type('Market','Food',[2,2],{wood:16},{capacity:180,storage:['food'],service:'market',radius:12}),
  fishing:type('Fishing Hut','Food',[2,2],{wood:14},{workers:1,recipe:{food:5},period:100,coastal:true}),
  forester:type('Forester','Industry',[2,2],{wood:12},{workers:1,recipe:{wood:6},period:75,resource:'forest'}),
- quarry:type('Quarry','Industry',[2,2],{wood:14},{workers:1,recipe:{stone:5},period:100,resource:'rock'}),
+ quarry:type('Quarry','Industry',[1,1],{wood:14},{workers:1,recipe:{stone:5},period:100,resource:'rock'}),
  ironmine:type('Iron Mine','Industry',[2,2],{wood:22,stone:8},{workers:1,recipe:{iron:4},period:120,resource:'rock'}),
  charcoal:type('Charcoal Maker','Industry',[2,2],{wood:12,stone:4},{workers:1,recipe:{charcoal:4},inputs:{wood:3},period:80}),
  blacksmith:type('Blacksmith','Industry',[2,2],{wood:20,stone:16},{workers:1,recipe:{tools:3},inputs:{iron:3,charcoal:2},period:120}),
