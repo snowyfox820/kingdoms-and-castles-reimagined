@@ -29,12 +29,16 @@ SOURCES = {
     "stone_road": ("stone road.blend", ["road assets"]),
     "stone_deposit": ("quarry.blend", ["stone deposit - permanent mesh"]),
     "quarry": ("quarry.blend", ["quarry north"]),
+    "quarry_east": ("quarry.blend", ["quarry east"]),
+    "quarry_south": ("quarry.blend", ["quarry south"]),
+    "quarry_west": ("quarry.blend", ["quarry west"]),
 }
 SIZES = {
     "hovel":(1,1),"house":(2,2),"keep":(3,3),"farm":(3,3),
     "forester":(1,1),"granary":(1,2),"large_granary":(2,2),
     "road":(1,1),"gravel_road":(1,1),"stone_road":(1,1),
     "stone_deposit":(1,1),"quarry":(1,1),
+    "quarry_east":(1,1),"quarry_south":(1,1),"quarry_west":(1,1),
 }
 KINDS = {
     "standalone":"solo","dead_end":"dead","dead end":"dead",
@@ -54,6 +58,7 @@ def choose_collection(hints):
     for collection in bpy.data.collections:
         name=collection.name.lower()
         if "preview" in name or "separate timber" in name:continue
+        if "granary assets" in hints and "largegranary" in name:continue
         if any(h in name for h in hints):collections.append(collection)
     # Prefer the newest revision e.g. KRFR03 over KRFR01.
     def sort_key(c):
@@ -89,7 +94,8 @@ def export_one(objects,path):
     bpy.ops.export_scene.gltf(
         filepath=str(path), export_format="GLB",
         use_selection=True, export_cameras=False, export_lights=False,
-        export_animations=True, export_apply=False,
+        export_animations=False, export_apply=False,
+        export_morph=True, export_morph_animation=False,
         export_yup=True,
     )
     if not path.exists() or path.stat().st_size<1024:
@@ -125,9 +131,16 @@ def main():
             continue
         print("[IMPORT]",key,source)
         try:
-            bpy.ops.wm.open_mainfile(filepath=str(source))
+            bpy.ops.wm.open_mainfile(filepath=str(source), load_ui=False)
+            bpy.context.scene.frame_set(1 if key=="stone_deposit" else bpy.context.scene.frame_end)
             coll=choose_collection(hints)
             meshes=all_meshes(coll)
+            if key=="stone_deposit":
+                for ob in meshes:
+                    if ob.data.shape_keys:
+                        for block in ob.data.shape_keys.key_blocks:
+                            if block.name.startswith("Excavate_"):block.value=0.0
+                bpy.context.view_layer.update()
             if not meshes:raise RuntimeError("Asset collection is empty: "+coll.name)
             if key.endswith("_road") or key=="road":
                 parts=model_parts(meshes)
