@@ -78,7 +78,11 @@ function surface(type,mask,variant){
    const onContour=Math.abs(a.d)<1e-6&&Math.abs(b.d)<1e-6;
    const onTileEdge=Math.abs(a.x)>.49999&&Math.abs(b.x)>.49999||
      Math.abs(a.z)>.49999&&Math.abs(b.z)>.49999;
-   if(!onContour&&!onTileEdge)continue;
+   const joined=onTileEdge&&((Math.abs(a.x+.5)<1e-5&&Math.abs(b.x+.5)<1e-5&&(mask&1))||
+    (Math.abs(a.x-.5)<1e-5&&Math.abs(b.x-.5)<1e-5&&(mask&2))||
+    (Math.abs(a.z-.5)<1e-5&&Math.abs(b.z-.5)<1e-5&&(mask&4))||
+    (Math.abs(a.z+.5)<1e-5&&Math.abs(b.z+.5)<1e-5&&(mask&8)));
+   if((!onContour&&!onTileEdge)||joined)continue;
    sides.push(a.x,bottomY,a.z,b.x,bottomY,b.z,b.x,topY,b.z);
    sides.push(a.x,bottomY,a.z,b.x,topY,b.z,a.x,topY,a.z);
   }
