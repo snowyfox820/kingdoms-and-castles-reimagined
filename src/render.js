@@ -71,7 +71,16 @@ export class View extends CameraView{
  for(let level=0;level<count;level++){let mask;if(b.type==='wall')mask=level===count-1?this.wallMask(w,b):15;if(['road','gravel_road','stone_road'].includes(b.type)){mask=0;for(const[dx,dz,bit]of [[-1,0,1],[1,0,2],[0,1,4],[0,-1,8]]){const n=buildingAt(w,b.x+dx,b.z+dz);if(n&&['road','gravel_road','stone_road','gate'].includes(n.type))mask|=bit;}}
  const useRoadFallback=['gravel_road','stone_road'].includes(b.type)&&!metadata?.customAssets?.[b.type+'_'+roadPiece(mask).kind];
  const g=b.type==='quarry'&&(!b.complete||!metadata?.customAssets?.quarry)?quarryVisual({phase:phase?.index??5,progress:phase?.phaseProgress??1,complete:b.complete}):useRoadFallback?roadVisual(b.type,mask,(b.x*17+b.z*29)%3,stage):building(b.type,{stage,mask,inventory:b.inv,crop,detail:this.quality!=='Low'});g.position.set(cx,.006+level*.78,cz);g.rotation.y=b.rotation*Math.PI/2+(g.userData.roadRotation||0);
- for(const child of [...g.children])if(child.userData.part==='sails'||child.userData.part==='boat'){g.remove(child);const holder=new T.Group();holder.position.copy(g.position);holder.rotation.copy(g.rotation);holder.add(child);chunk.dynamic.add(holder);chunk.parts.push({id:b.id,mesh:child,kind:child.userData.part,baseY:child.position.y});if(child.userData.part==='boat'){child.position.z+=.52;child.position.y-=.19;}else child.rotation.z=this.sailPhase?.get(b.id)||0;}source.add(g);}
+// Original v0.2.1 GLBs used larger footprints for several assets. Resize
+// only their horizontal extent for new buildings; legacy saves keep theirs.
+const sourceSize=g.userData.sourceFootprint||
+ (b.type==='large_granary'?[2,2]:
+ b.type==='quarry'&&(!b.complete||!metadata?.customAssets?.quarry)?[1,1]:
+ metadata?.assets?.[b.type]?.footprint||TYPES[b.type].size);
+const desiredSize=b.legacySize||TYPES[b.type].size;
+g.scale.x*=desiredSize[0]/sourceSize[0];
+g.scale.z*=desiredSize[1]/sourceSize[1];
+ for(const child of [...g.children])if(child.userData.part==='sails'||child.userData.part==='boat'){g.remove(child);const holder=new T.Group();holder.position.copy(g.position);holder.rotation.copy(g.rotation);holder.scale.copy(g.scale);holder.add(child);chunk.dynamic.add(holder);chunk.parts.push({id:b.id,mesh:child,kind:child.userData.part,baseY:child.position.y});if(child.userData.part==='boat'){child.position.z+=.52;child.position.y-=.19;}else child.rotation.z=this.sailPhase?.get(b.id)||0;}source.add(g);}
  if(!b.complete&&b.progress>0&&b.type!=='quarry'){const scaffold=new T.Group();const[w,h]=TYPES[b.type].size;for(const x of [-w*.4,w*.4])for(const z of [-h*.4,h*.4])box(scaffold,x,.26,z,.025,.52,.025,'#927348');box(scaffold,0,.27,-h*.4,w*.85,.025,.025,'#927348');const delivered=Object.entries(b.delivered).filter(([,n])=>n>0);delivered.slice(0,3).forEach(([r,n],i)=>box(scaffold,-.25+i*.18,.08,0,.13,Math.min(.20,.04+n*.008),.16,r==='stone'?'#a9ab99':'#9d7751'));scaffold.position.set(cx,.006,cz);source.add(scaffold);}}
  this.batch(source,chunk.static,false);}
  this.animateParts=[...this.buildingChunks.values()].flatMap(c=>c.parts);
